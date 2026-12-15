@@ -2174,7 +2174,7 @@ var MOVING=0,movT=0,apRaf=0;
 // they hold still while the map is being moved, so panning and zooming get the full speed
 {const R=[0,1,2].map(i=>document.getElementById('rt'+i)),SP=[[0,72],[40,360/6.2],[85,360/4.4]],t0=performance.now();
   if(R.every(Boolean)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const tick=()=>{if(!MOVING&&!document.hidden){const t=(performance.now()-t0)/1000;R.forEach((g,i)=>g.setAttribute('transform',`rotate(${((SP[i][0]+t*SP[i][1])%360).toFixed(1)})`))}
+    const tick=()=>{if(!document.hidden){const t=(performance.now()-t0)/1000;R.forEach((g,i)=>g.setAttribute('transform',`rotate(${((SP[i][0]+t*SP[i][1])%360).toFixed(1)})`))}
       setTimeout(()=>requestAnimationFrame(tick),36)};requestAnimationFrame(tick)}}
 function moving(){MOVING=1;clearTimeout(movT);movT=setTimeout(()=>{MOVING=0;apply()},150)}
 function applySoon(){moving();if(!apRaf)apRaf=requestAnimationFrame(()=>{apRaf=0;apply()})}
