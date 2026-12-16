@@ -1001,6 +1001,8 @@ if(PROJ){const regs={},rk=n=>{for(const k in regs)if(regs[k]===n)return k;const 
   document.addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('.foot a');if(a)a.hidden=true});
   const a=document.querySelector('.foot a');if(a)a.hidden=true}
 const T=PROJ_T||RAW.trim().split('\n').map((l,i)=>{const[p,pad,sn,la,lo]=l.split('|');const park=p.trim().toUpperCase();return{i,park,reg:PARK_REG[park]||'ar',pad,sn,bl:BLADES[sn.trim()]||null,mdl:MODELS[sn.trim()]||null,lat:+la,lon:+lo,las:la.trim(),los:lo.trim()}});
+const COORD_FIXES={'LINTE|LI-01':[42.537804,-1.801748],'LINTE|LI-02':[42.532970,-1.791690],'LINTE|LI-03':[42.529412,-1.782853],'LINTE|LI-04':[42.529887,-1.778766],'LINTE|LI-08':[42.521605,-1.814668],'LINTE|LI-09':[42.520204,-1.817578],'LINTE|LI-10':[42.518060,-1.820110]};
+T.forEach(t=>{const farm=String(t.park||'').trim().toUpperCase(),pad=String(t.pad||'').trim().toUpperCase(),serial=String(t.sn||'').trim().toUpperCase(),xy=COORD_FIXES[farm+'|'+serial]||COORD_FIXES[farm+'|'+pad];if(xy){t.lat=xy[0];t.lon=xy[1];t.las=xy[0].toFixed(6);t.los=xy[1].toFixed(6)}});
 const BLH=x=>x.bl?`<span class="bls">${x.bl.map((v,k)=>`<span><i>${'ABC'[k]}</i>${v||'—'}</span>`).join('')}</span>`:'<span class="bln">—</span>';
 const PARKS=[];const byName={};
 T.forEach(t=>{let p=byName[t.park];if(!p){p=byName[t.park]={name:t.park,reg:t.reg,items:[]};PARKS.push(p)}p.items.push(t)});
