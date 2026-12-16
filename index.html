@@ -348,6 +348,8 @@ tr.row.focus td{font-weight:600;background:var(--sel-soft)}
 .trorder select{font:500 12px var(--f-display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;max-width:220px}
 .tcard .csvbtn{margin-top:2px}
 .tcard.dropto{outline:2px dashed var(--tc);outline-offset:2px;background:color-mix(in srgb,var(--tc) 8%,transparent)}
+.tfarms li.drop-before{box-shadow:inset 0 2px var(--tc)}
+.tfarms li.drop-after{box-shadow:inset 0 -2px var(--tc)}
 .tfarms li.dragging{opacity:.35}
 .tghost{position:fixed;z-index:90;pointer-events:none;display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;gap:8px;padding:4px 8px;background:var(--panel);border:1px solid var(--brand);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:12.5px;list-style:none}
 .tghost select{display:none}
@@ -2962,7 +2964,7 @@ function assignModels(){const G=modelGroups(),md=TEAMS.md,old=TEAMS.names;TEAMS.
   G.forEach(g=>{const ts=md.map((l,t)=>l.includes(g.m)?t:-1).filter(t=>t>=0);if(!ts.length)return;
     locSplit(g.us,ts.length).forEach((us,j)=>{us.forEach(u=>u.ps.forEach(p=>TEAMS.of[p.name]=ts[j]))})});
   TEAMS.names=md.map((l,t)=>old[t]&&!autoName(old[t])?old[t]:'Team '+(t+1))}
-function splitTeams(k,by){by=by||(TEAMS&&TEAMS.by)||'loc';
+function splitTeams(k,by){by=by||(TEAMS&&TEAMS.by)||'loc';const oldOrders=TEAMS?.orders||[],oldManual=TEAMS?.manualOrder||[];
   if(by==='mdl'){const G=modelGroups();if(G.length<2){by='loc'}else{
     k=Math.min(k,famUnits().length,8);if(k<2){TEAMS=null;return}
     const md=Array.from({length:k},()=>[]);
@@ -2971,15 +2973,15 @@ function splitTeams(k,by){by=by||(TEAMS&&TEAMS.by)||'loc';
       let t=0;G.forEach((g,i)=>{for(let r=0;r<n[i];r++)md[t++].push(g.m)});md.splice(t)}
     else{// fewer teams than models: the biggest models first, each to the team with the fewest turbines so far
       const load=Array(k).fill(0);G.forEach(g=>{const t=load.indexOf(Math.min(...load));md[t].push(g.m);load[t]+=g.w})}
-    TEAMS={by:'mdl',md,names:[],of:{}};assignModels();return}}
+    TEAMS={by:'mdl',md,names:[],of:{},orders:oldOrders.slice(0,k).map(a=>Array.isArray(a)?a.slice():[]),manualOrder:oldManual.slice(0,k)};assignModels();return}}
   const U=famUnits();if(Math.min(k,U.length)<2){TEAMS=null;return}
-  const groups=locSplit(U,k);TEAMS={by:'loc',names:groups.map((_,j)=>'Team '+(j+1)),of:{}};groups.forEach((us,t)=>us.forEach(u=>u.ps.forEach(p=>TEAMS.of[p.name]=t)))}
+  const groups=locSplit(U,k);TEAMS={by:'loc',names:groups.map((_,j)=>'Team '+(j+1)),of:{},orders:oldOrders.slice(0,k).map(a=>Array.isArray(a)?a.slice():[]),manualOrder:oldManual.slice(0,k)};groups.forEach((us,t)=>us.forEach(u=>u.ps.forEach(p=>TEAMS.of[p.name]=t)))}
 var TEAMBY='loc';
 function teamColors(){T.forEach(t=>{const k=teamOf(t.park);t.el.style.color=k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(t.reg)})}
 function teamsChanged(){SCOPES={};if(SCOPE!=='all'&&(!TEAMS||SCOPE>=TEAMS.names.length))SCOPE='all';
   if(!TEAMS){TEAM_VIS=null;TEAM_VIS_COUNT=0}else if(TEAM_VIS){for(let i=TEAM_VIS_COUNT;i<TEAMS.names.length;i++)TEAM_VIS.add(i);for(const i of [...TEAM_VIS])if(i>=TEAMS.names.length&&i!==-1)TEAM_VIS.delete(i);const ids=TEAMS.names.map((_,i)=>i);if(PARKS.some(p=>teamOf(p.name)==null))ids.push(-1);if(ids.every(i=>TEAM_VIS.has(i))&&TEAM_VIS.size===ids.length)TEAM_VIS=null;TEAM_VIS_COUNT=TEAMS.names.length}else TEAM_VIS_COUNT=TEAMS.names.length;
   if(SCOPE!=='all')scopeDefault(SCOPE);teamColors();renderScope();renderMapVisibility();syncIncScope();computeRoute(false);saveRoute()}
-function scopeDefault(s){included.clear();PARKS.forEach(p=>{if(s==='all'||teamOf(p.name)===s)included.add(p.name)});MANUAL=null;routeOrder=SCOPES[s]?.ord||'opt'}
+function scopeDefault(s){included.clear();PARKS.forEach(p=>{if(s==='all'||teamOf(p.name)===s)included.add(p.name)});MANUAL=Number.isInteger(s)&&TEAMS?.manualOrder?.[s]?(TEAMS.orders[s]||[]).slice():null;routeOrder=SCOPES[s]?.ord||'opt'}
 function syncIncScope(){incList.querySelectorAll('.incrow').forEach(r=>r.querySelector('input').checked=included.has(r.dataset.n))}
 const scopeSnap=()=>({inc:[...included],m:MANUAL?[...MANUAL]:null,o:{lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label||null,city:ORIGIN.city??null},r:retOn,ord:routeOrder});
 function setScope(s){if(s===SCOPE)return;SCOPES[SCOPE]=scopeSnap();SCOPE=s;const v=SCOPES[s];
@@ -2989,8 +2991,19 @@ function renderScope(){const b=document.getElementById('rScope');if(!TEAMS){b.hi
   b.innerHTML='<span>Plan the route for</span><div class="chips">'+[['all','All wind farms',''],...TEAMS.names.map((n,i)=>[i,n,TCOL[i%TCOL.length]])]
     .map(([k,n,c])=>`<button type="button" data-s="${k}" aria-pressed="${String(k)===String(SCOPE)}" style="--tc:${c}">${c?'<i></i>':''}${escT(n)}</button>`).join('')+'</div>';
   b.querySelectorAll('button').forEach(x=>x.onclick=()=>setScope(x.dataset.s==='all'?'all':+x.dataset.s))}
-function moveFarm(name,t){const fam=byName[name].fam;PARKS.filter(p=>p.fam===fam).forEach(p=>TEAMS.of[p.name]=t);teamsChanged();renderTeams()}
-function orderTeamParks(i,ps){const ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');if(ord==='nesw')return orderDiagonal(ps);if(ord==='swne')return orderDiagonal(ps,true);if(ord==='nwse')return orderDiagonal(ps,false,'nwse');
+function moveFarm(name,t){const fam=byName[name].fam,members=PARKS.filter(p=>p.fam===fam);if(teamOf(name)===t)return;
+  members.forEach(p=>TEAMS.of[p.name]=t);
+  if(TEAMS.orders){TEAMS.orders.forEach(a=>{if(Array.isArray(a))members.forEach(p=>{const j=a.indexOf(p.name);if(j>=0)a.splice(j,1)})});TEAMS.orders[t]=TEAMS.orders[t]||[];members.forEach(p=>{if(!TEAMS.orders[t].includes(p.name))TEAMS.orders[t].push(p.name)})}
+  teamsChanged();renderTeams()}
+function reorderFarm(name,target,before){const i=teamOf(name);if(i==null||teamOf(target)!==i)return;
+  const ps=PARKS.filter(p=>teamOf(p.name)===i),seq=orderTeamParks(i,ps).map(p=>p.name),fam=byName[name].fam,targetFam=byName[target].fam;
+  let moving;if(fam===targetFam)moving=[name];else moving=seq.filter(n=>byName[n].fam===fam);
+  if(moving.length===1&&moving[0]===target)return;
+  const rest=seq.filter(n=>!moving.includes(n));let at;
+  if(fam===targetFam)at=rest.indexOf(target)+(before?0:1);
+  else{const ix=rest.findIndex(n=>byName[n].fam===targetFam);if(ix<0)return;at=before?ix:rest.reduce((last,n,j)=>byName[n].fam===targetFam?j+1:last,ix)}
+  rest.splice(at,0,...moving);TEAMS.orders=TEAMS.orders||[];TEAMS.manualOrder=TEAMS.manualOrder||[];TEAMS.orders[i]=rest;TEAMS.manualOrder[i]=true;renderTeams();saveRoute()}
+function orderTeamParks(i,ps){if(TEAMS?.manualOrder?.[i]){const rank=new Map((TEAMS.orders?.[i]||[]).map((n,j)=>[n,j])),groups=new Map();ps.forEach(p=>{if(!groups.has(p.fam))groups.set(p.fam,[]);groups.get(p.fam).push(p)});return[...groups.values()].sort((a,b)=>Math.min(...a.map(p=>rank.get(p.name)??1e9))-Math.min(...b.map(p=>rank.get(p.name)??1e9))).flatMap(g=>g.sort((a,b)=>(rank.get(a.name)??1e9)-(rank.get(b.name)??1e9)))}const ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');if(ord==='nesw')return orderDiagonal(ps);if(ord==='swne')return orderDiagonal(ps,true);if(ord==='nwse')return orderDiagonal(ps,false,'nwse');
   if(SCOPE===i&&ROUTE.length){const set=new Set(ps.map(p=>p.name)),seen=ROUTE.filter(p=>set.has(p.name));if(seen.length===ps.length)return seen}
   const saved={lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label,city:ORIGIN.city,wx:ORIGIN.wx,wy:ORIGIN.wy},savedRet=retOn,sc=SCOPES[i];if(sc){Object.assign(ORIGIN,sc.o,{wx:px(sc.o.lon),wy:py(sc.o.lat)});retOn=sc.r}
   let units=ps;if(famOn){const g={};ps.forEach(p=>(g[p.fam]=g[p.fam]||[]).push(p));units=Object.entries(g).map(([f,v])=>v.length===1?v[0]:{name:f,parks:v,lat:v.reduce((s,p)=>s+p.lat,0)/v.length,lon:v.reduce((s,p)=>s+p.lon,0)/v.length})}
@@ -3030,15 +3043,19 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   teamsEl.querySelectorAll('select[data-f]').forEach(x=>x.onchange=()=>moveFarm(x.dataset.f,+x.value));
   // drag a wind farm onto another team (mouse or finger); arrow keys on the handle move it to the previous / next team
   teamsEl.querySelectorAll('.tfarms .grip').forEach(g=>{const li=g.closest('li'),name=li.dataset.f;
-    g.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const n=TEAMS.names.length,t=(teamOf(name)+(e.key==='ArrowUp'?n-1:1))%n;moveFarm(name,t);
-      teamsEl.querySelector(`li[data-f="${CSS.escape(name)}"] .grip`)?.focus()};
+    g.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const rows=[...li.closest('.tcard').querySelectorAll('.tfarms li[data-f]')],j=rows.indexOf(li),target=rows[j+(e.key==='ArrowUp'?-1:1)];if(!target)return;reorderFarm(name,target.dataset.f,e.key==='ArrowUp');
+      teamsEl.querySelectorAll('.tfarms .grip').forEach(q=>{if(q.closest('li')?.dataset.f===name)q.focus()})};
     g.onpointerdown=e=>{e.preventDefault();const r0=li.getBoundingClientRect(),dx=e.clientX-r0.left,dy=e.clientY-r0.top;
-      const gh=li.cloneNode(true);gh.className='tghost';Object.assign(gh.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px'});document.body.appendChild(gh);li.classList.add('dragging');g.setPointerCapture(e.pointerId);let over=null;
+      const gh=li.cloneNode(true);gh.className='tghost';Object.assign(gh.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px'});document.body.appendChild(gh);li.classList.add('dragging');g.setPointerCapture(e.pointerId);let over=null,overRow=null,before=true;
       const mv=ev=>{gh.style.left=(ev.clientX-dx)+'px';gh.style.top=(ev.clientY-dy)+'px';gh.style.display='none';const el=document.elementFromPoint(ev.clientX,ev.clientY);gh.style.display='';
-        const c=el&&el.closest('.tcard');if(over!==c){over?.classList.remove('dropto');over=c;c?.classList.add('dropto')}
+        const c=el&&el.closest('.tcard'),row=el&&el.closest('.tfarms li[data-f]');if(over!==c){over?.classList.remove('dropto');over=c}
+        if(overRow&&overRow!==row)overRow.classList.remove('drop-before','drop-after');overRow=null;
+        if(row&&row!==li&&c&&+c.dataset.t===teamOf(name)){overRow=row;before=ev.clientY<row.getBoundingClientRect().top+row.offsetHeight/2;row.classList.add(before?'drop-before':'drop-after')}
+        else if(c&&+c.dataset.t!==teamOf(name))c.classList.add('dropto');
         const sr=teamsEl.getBoundingClientRect();if(ev.clientY<sr.top+40)teamsEl.scrollTop-=10;else if(ev.clientY>Math.min(sr.bottom,innerHeight)-40)teamsEl.scrollTop+=10};
       const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);gh.remove();li.classList.remove('dragging');
-        if(over){over.classList.remove('dropto');const t=+over.dataset.t;if(t!==teamOf(name))moveFarm(name,t)}};
+        overRow?.classList.remove('drop-before','drop-after');over?.classList.remove('dropto');
+        if(overRow)reorderFarm(name,overRow.dataset.f,before);else if(over&&+over.dataset.t!==teamOf(name))moveFarm(name,+over.dataset.t)};
       g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}});
   const tsb=document.getElementById('tShare');if(tsb)tsb.onclick=()=>{const ttl=(document.querySelector('.eyebrow')?.textContent.trim()||'Map')+' · teams';
     const parts=TEAMS.names.map((n,i)=>{const ps=PARKS.filter(p=>teamOf(p.name)===i);return`${n}: ${ps.length} wind farms, ${ps.reduce((s,p)=>s+p.items.length,0)} turbines`});
@@ -3050,7 +3067,7 @@ const PSTR=(location.hash.match(/[#&]p=([^&]+)/)||[])[1]||'';
 const RKEY=PROJ?'ge-route-p-'+[...PSTR].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36):'ge-route-v1';
 const routeState=()=>({v:1,n:PARKS.length,o:[+(+ORIGIN.lat).toFixed(5),+(+ORIGIN.lon).toFixed(5),ORIGIN.label||null,ORIGIN.city??null],
   x:PARKS.map((p,i)=>included.has(p.name)?-1:i).filter(i=>i>=0),m:MANUAL?MANUAL.map(n=>PARKS.findIndex(p=>p.name===n)).filter(i=>i>=0):0,r:retOn?1:0,d:routeOrder,
-  tm:TEAMS?{n:TEAMS.names,a:PARKS.map(p=>TEAMS.of[p.name]??-1),b:TEAMS.by==='mdl'?1:0,md:TEAMS.md||0}:0,tv:TEAMS&&TEAM_VIS!==null?[...TEAM_VIS]:0,sc:SCOPE,
+  tm:TEAMS?{n:TEAMS.names,a:PARKS.map(p=>TEAMS.of[p.name]??-1),b:TEAMS.by==='mdl'?1:0,md:TEAMS.md||0,o:(TEAMS.orders||[]).map(a=>(a||[]).map(n=>PARKS.findIndex(p=>p.name===n)).filter(i=>i>=0)),mo:TEAMS.manualOrder||[]}:0,tv:TEAMS&&TEAM_VIS!==null?[...TEAM_VIS]:0,sc:SCOPE,
   ss:Object.fromEntries(Object.entries(SCOPES).filter(([k])=>k!==String(SCOPE)).map(([k,v])=>[k,{x:PARKS.map((p,i)=>v.inc.includes(p.name)?-1:i).filter(i=>i>=0),m:v.m?v.m.map(n=>PARKS.findIndex(p=>p.name===n)):0,o:[v.o.lat,v.o.lon,v.o.label,v.o.city],r:v.r?1:0,d:v.ord||'opt'}]))});
 function applyRoute(st){if(!st||st.v!==1||st.n!==PARKS.length||!Array.isArray(st.o))return false;
   routeOrder=['nesw','swne','nwse'].includes(st.d)?st.d:'opt';
@@ -3058,7 +3075,7 @@ function applyRoute(st){if(!st||st.v!==1||st.n!==PARKS.length||!Array.isArray(st
   included.clear();PARKS.forEach((p,i)=>{if(!(st.x||[]).includes(i))included.add(p.name)});
   MANUAL=Array.isArray(st.m)&&st.m.length?st.m.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):null;retOn=!!st.r;HEAD=null;
   TEAMS=null;TEAM_VIS=null;TEAM_VIS_COUNT=0;SCOPES={};SCOPE='all';
-  if(st.tm&&Array.isArray(st.tm.a)&&st.tm.a.length===PARKS.length){TEAMS={by:st.tm.b?'mdl':'loc',names:st.tm.n.slice(0,8),of:{}};if(st.tm.b&&Array.isArray(st.tm.md))TEAMS.md=st.tm.md.slice(0,8).map(l=>Array.isArray(l)?l.map(String):[]);TEAMBY=TEAMS.by;PARKS.forEach((p,i)=>{if(st.tm.a[i]>=0)TEAMS.of[p.name]=st.tm.a[i]});
+  if(st.tm&&Array.isArray(st.tm.a)&&st.tm.a.length===PARKS.length){TEAMS={by:st.tm.b?'mdl':'loc',names:st.tm.n.slice(0,8),of:{},orders:Array.isArray(st.tm.o)?st.tm.o.slice(0,8).map(a=>Array.isArray(a)?a.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):[]):[],manualOrder:Array.isArray(st.tm.mo)?st.tm.mo.slice(0,8).map(Boolean):[]};if(st.tm.b&&Array.isArray(st.tm.md))TEAMS.md=st.tm.md.slice(0,8).map(l=>Array.isArray(l)?l.map(String):[]);TEAMBY=TEAMS.by;PARKS.forEach((p,i)=>{if(st.tm.a[i]>=0)TEAMS.of[p.name]=st.tm.a[i]});
     if(TEAMS.by==='mdl'&&TEAMS.md){const oldTeams=new Set();TEAMS.md.forEach((l,i)=>{if(l.includes('Other models'))oldTeams.add(i)});if(oldTeams.size){TEAMS.md.forEach(l=>{const i=l.indexOf('Other models');if(i>=0)l.splice(i,1)});modelGroups().forEach(g=>{const assigned=new Set(g.us.flatMap(u=>u.ps).map(p=>st.tm.a[PARKS.indexOf(p)]).filter(i=>oldTeams.has(i)));assigned.forEach(i=>TEAMS.md[i].push(g.m))});oldTeams.forEach(i=>TEAMS.names[i]='Team '+(i+1));assignModels()}}
     TEAMS.names=TEAMS.names.map((n,i)=>TEAMS.by==='mdl'&&autoName(n)?'Team '+(i+1):n);
     TEAM_VIS=Array.isArray(st.tv)?new Set(st.tv.map(Number).filter(i=>i===-1||i>=0&&i<TEAMS.names.length)):null;TEAM_VIS_COUNT=TEAMS.names.length;
