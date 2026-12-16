@@ -1010,8 +1010,16 @@ if(PROJ){const regs={},rk=n=>{for(const k in regs)if(regs[k]===n)return k;const 
   document.addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('.foot a');if(a)a.hidden=true});
   const a=document.querySelector('.foot a');if(a)a.hidden=true}
 const T=PROJ_T||RAW.trim().split('\n').map((l,i)=>{const[p,pad,sn,la,lo]=l.split('|');const park=p.trim().toUpperCase();return{i,park,reg:PARK_REG[park]||'ar',pad,sn,bl:BLADES[sn.trim()]||null,mdl:MODELS[sn.trim()]||null,lat:+la,lon:+lo,las:la.trim(),los:lo.trim()}});
-const COORD_FIXES={'SANTA CRUZ II|SC2-02':[41.831354,-0.070545],'LINTE|LI-01':[42.537804,-1.801748],'LINTE|LI-02':[42.532970,-1.791690],'LINTE|LI-03':[42.529412,-1.782853],'LINTE|LI-04':[42.529887,-1.778766],'LINTE|LI-08':[42.521605,-1.814668],'LINTE|LI-09':[42.520204,-1.817578],'LINTE|LI-10':[42.518060,-1.820110]};
-T.forEach(t=>{const farm=String(t.park||'').trim().toUpperCase(),pad=String(t.pad||'').trim().toUpperCase(),serial=String(t.sn||'').trim().toUpperCase(),xy=COORD_FIXES[farm+'|'+serial]||COORD_FIXES[farm+'|'+pad];if(xy){t.lat=xy[0];t.lon=xy[1];t.las=xy[0].toFixed(6);t.los=xy[1].toFixed(6)}});
+const COORD_FIXES={
+  'SANTA CRUZ II|SC2-02':[41.831354,-0.070545],
+  'LINTE|LI-01':[42.537804,-1.801748],'LINTE|LI-02':[42.532970,-1.791690],'LINTE|LI-03':[42.529412,-1.782853],'LINTE|LI-04':[42.529887,-1.778766],'LINTE|LI-08':[42.521605,-1.814668],'LINTE|LI-09':[42.520204,-1.817578],'LINTE|LI-10':[42.518060,-1.820110],
+  '58219530':[42.022995,-8.438612],'58219531':[42.009792,-8.434891],'58219532':[41.981301,-8.397996],'58219533':[42.068309,-8.209646],'58219534':[42.057201,-8.218760],
+  '612201959':[41.82826438,0.0021606],'612201960':[41.82518609,-0.0006562],'612201961':[41.8244659,-0.00549375],
+  '612203536':[41.88696137,0.00598218],'612203537':[41.88126375,0.00449778],'612203538':[41.87580853,0.00407334],'612203539':[41.87126428,0.00118557],
+  '612343874':[41.93946552,0.02234382],'612343875':[41.93414473,0.01304701],'612343876':[41.89445873,0.00098249],'612343877':[41.90630983,-0.0003909],
+  '612201957':[41.82234772,-0.07102714],'612201958':[41.81790267,-0.0708205]
+};
+T.forEach(t=>{const farm=String(t.park||'').trim().toUpperCase(),pad=String(t.pad||'').trim().toUpperCase(),serial=String(t.sn||'').trim().toUpperCase(),xy=COORD_FIXES[farm+'|'+serial]||COORD_FIXES[farm+'|'+pad]||COORD_FIXES[serial];if(xy){t.lat=xy[0];t.lon=xy[1];t.las=xy[0].toFixed(6);t.los=xy[1].toFixed(6)}});
 const BLH=x=>x.bl?`<span class="bls">${x.bl.map((v,k)=>`<span><i>${'ABC'[k]}</i>${v||'—'}</span>`).join('')}</span>`:'<span class="bln">—</span>';
 const PARKS=[];const byName={};
 T.forEach(t=>{let p=byName[t.park];if(!p){p=byName[t.park]={name:t.park,reg:t.reg,items:[]};PARKS.push(p)}p.items.push(t)});
