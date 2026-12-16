@@ -282,9 +282,9 @@ function remSum(){const left=BASE.tur.filter((t,i)=>!REM.has(i)),nf=new Set(left
   $('remSum').innerHTML=!REM.size?'<div class="note info">Nothing selected yet.</div>':!left.length?'<div class="note bad">Every turbine is selected. A map needs at least one turbine.</div>':
     `<div class="note warn">Removing <b>${REM.size}</b> turbine${REM.size>1?'s':''}${whole?` (${whole} wind farm${whole>1?'s':''} entirely)`:''}. The new map will have <b>${left.length}</b> turbines in ${nf} wind farm${nf>1?'s':''}.</div>`;
   const ok=REM.size&&left.length;$('make').disabled=!ok;$('makeHint').textContent=ok?'':'Choose at least one turbine to remove.'}
-// new rows join the existing map; a turbine already there (same serial, or same wind farm and pad) is updated
+// new rows join the existing map; a turbine already there (same serial and name, or same wind farm and pad) is updated
 function merge(base,neu){const out=base.map(t=>({...t,bl:t.bl.slice(),be:(t.be||['','','']).slice(),blFull:(t.blFull||t.bl).slice()}));const bySn=new Map(),byPad=new Map();
-  const kS=t=>t.sn?t.sn.toUpperCase():'',kP=t=>t.farm.toUpperCase()+'|'+t.pad.toUpperCase();
+  const kS=t=>t.sn?t.sn.toUpperCase()+'|'+t.farm.toUpperCase()+'|'+t.pad.toUpperCase():'',kP=t=>t.farm.toUpperCase()+'|'+t.pad.toUpperCase();
   out.forEach((t,i)=>{if(kS(t))bySn.set(kS(t),i);if(t.pad)byPad.set(kP(t),i)});let added=0,updated=0,same=0;
   neu.forEach(n=>{let i=kS(n)&&bySn.has(kS(n))?bySn.get(kS(n)):n.pad&&byPad.has(kP(n))?byPad.get(kP(n)):-1;
     if(i<0){out.push({...n,bl:n.bl.slice(),be:(n.be||['','','']).slice(),blFull:(n.blFull||n.bl).slice()});added++;const j=out.length-1;if(kS(n))bySn.set(kS(n),j);if(n.pad)byPad.set(kP(n),j);return}
@@ -306,7 +306,7 @@ function build(){const issues=[],tur=[],byKey=new Map();let noCoord=0,badCoord=0
     if(!farm&&!pad&&!sn)return;
     if(!farm){noFarm++;return}
     const[la,lo,las,los]=coordsOf(r);
-    const key=sn?'s:'+sn:'p:'+farm.toUpperCase()+'|'+pad.toUpperCase();
+    const key=sn?'s:'+sn.toUpperCase()+'|'+farm.toUpperCase()+'|'+pad.toUpperCase():'p:'+farm.toUpperCase()+'|'+pad.toUpperCase();
     let t=byKey.get(key);
     if(!t){if(isNaN(la)||isNaN(lo)){noCoord++;return}
       if(Math.abs(la)>90||Math.abs(lo)>180){badCoord++;return}
@@ -320,7 +320,7 @@ function build(){const issues=[],tur=[],byKey=new Map();let noCoord=0,badCoord=0
   if(badCoord)issues.push(['warn',`${badCoord} turbine${badCoord>1?'s':''} with impossible coordinates ${badCoord>1?'were':'was'} left out. Check that latitude and longitude aren't swapped.`]);
   const dup=tur.filter(t=>t.dupe);if(dup.length)issues.push(['warn',`${dup.length} turbine${dup.length>1?'s appear':' appears'} more than once with the same serial or pad; only the first row is used.`,dup.slice(0,6).map(t=>`${t.farm} · ${t.pad||t.sn}`)]);
   
-  if(longF)issues.unshift(['info',`One row per blade detected: rows were grouped into ${tur.length} turbines${MAP.serial!=null?' by turbine serial':' by farm and pad'}.`]);
+  if(longF)issues.unshift(['info',`One row per blade detected: rows were grouped into ${tur.length} turbines${MAP.serial!=null?' by turbine serial and name':' by farm and pad'}.`]);
   const nb=tur.filter(t=>t.bl.some(Boolean)).length;if(tur.length&&(MAP.bA!=null||longF)&&nb<tur.length)issues.push(['info',`${tur.length-nb} turbine${tur.length-nb>1?'s have':' has'} no blade numbers.`]);
   // farms whose turbines are far apart usually mean a typo in a coordinate
   const farms={};tur.forEach(t=>(farms[t.farm.toUpperCase()]=farms[t.farm.toUpperCase()]||[]).push(t));
