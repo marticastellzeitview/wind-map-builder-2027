@@ -2825,10 +2825,10 @@ function paintWorldSug(){const esc=x=>String(x).replace(/&/g,'&amp;').replace(/<
 function localWorld(q){const hits=[];for(const p of PLACES){const r=rank(p,q);if(r<9)hits.push([r,p.ci!=null?0:1,p.name.length,p])}hits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);const out=[];for(const h of hits){const p=h[3];if(out.some(x=>x.key===p.key&&hav0(x,p)<3))continue;out.push({...p,reg:p.ci!=null?(p.ci>=54?'Portugal':'Spain'):p.reg});if(out.length>=8)break}return out}
 function photonPlaces(v){const c=T.reduce((a,x)=>[a[0]+x.lat/T.length,a[1]+x.lon/T.length],[0,0]);return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=8&lang=en&lat=${c[0].toFixed(3)}&lon=${c[1].toFixed(3)}`).then(r=>{if(!r.ok)throw Error('Place search unavailable');return r.json()}).then(j=>(j.features||[]).map(f=>{const p=f.properties,name=p.name||p.street||v;return{name,reg:[p.city&&p.city!==name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],ci:null,key:norm(name)}}))}
 function mergeWorld(local,remote){return[...local,...remote.filter(p=>!local.some(x=>x.key===p.key||hav0(x,p)<3))].slice(0,8)}
-function suggestWorld(v){worldQuery=v;const q=norm(v);if(!v||v.length<2||/^-?\d/.test(v)){clearTimeout(phT);phSeq++;phPending=null;sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
+function suggestWorld(v){worldQuery=v;sMsg.classList.remove('err');sMsg.textContent='';const q=norm(v);if(!v||v.length<2||/^-?\d/.test(v)){clearTimeout(phT);phSeq++;phPending=null;sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
   const local=localWorld(q);sugList=local;sugIdx=0;paintWorldSug();clearTimeout(phT);const seq=++phSeq;
-  phT=setTimeout(()=>{const req={q:v,p:photonPlaces(v)};phPending=req;req.p.then(remote=>{if(seq!==phSeq||sIn.value.trim()!==v)return;sugList=mergeWorld(local,remote);paintWorldSug()}).catch(()=>{}).finally(()=>{if(phPending===req)phPending=null})},250)}
-async function resolveWorld(v){clearTimeout(phT);const local=localWorld(norm(v));let req=phPending?.q===v?phPending:{q:v,p:photonPlaces(v)};phPending=req;let remote=[];try{remote=await req.p}catch(e){}if(sIn.value.trim()!==v)return[];sugList=mergeWorld(local,remote);sugIdx=0;paintWorldSug();if(phPending===req)phPending=null;return sugList}
+  phT=setTimeout(()=>{const req={q:v,p:photonPlaces(v)};phPending=req;req.p.then(remote=>{if(seq!==phSeq||sIn.value.trim()!==v)return;sugList=mergeWorld(local,remote);sMsg.classList.remove('err');sMsg.textContent='';paintWorldSug()}).catch(()=>{}).finally(()=>{if(phPending===req)phPending=null})},250)}
+async function resolveWorld(v){clearTimeout(phT);const local=localWorld(norm(v));let req=phPending?.q===v?phPending:{q:v,p:photonPlaces(v)};phPending=req;let remote=[];try{remote=await req.p}catch(e){}if(!remote.length){try{remote=await photonPlaces(v)}catch(e){}}if(sIn.value.trim()!==v)return[];sugList=mergeWorld(local,remote);sugIdx=0;paintWorldSug();if(phPending===req)phPending=null;return sugList}
 function suggest(){const v=sIn.value.trim();if(PROJ){suggestWorld(v);return}const q0=norm(v);const q=ALIAS[q0]||q0;
   if(!q||/^-?\d/.test(v)){sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
   const hits=[];for(const p of PLACES){const r=rank(p,q);if(r<9)hits.push([r,p.ci!=null?0:1,p.name.length,p])}
@@ -2841,7 +2841,7 @@ function suggest(){const v=sIn.value.trim();if(PROJ){suggestWorld(v);return}cons
   sSug.innerHTML=html;sSug.hidden=!html;sIn.setAttribute('aria-expanded',String(!!html))}
 function pick(p){sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sIn.blur();
   if(p.ci!=null)setOrigin({city:p.ci,lat:p.lat,lon:p.lon});else setOrigin({label:p.name,lat:p.lat,lon:p.lon})}
-sIn.addEventListener('input',suggest);
+sIn.addEventListener('input',()=>{sMsg.classList.remove('err');sMsg.textContent='';suggest()});
 sIn.addEventListener('focus',()=>{sIn.select();loadES();suggest()});
 sIn.addEventListener('keydown',e=>{if(sSug.hidden||!sugList.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sugIdx=(sugIdx+(e.key==='ArrowDown'?1:sugList.length-1))%sugList.length;
