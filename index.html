@@ -2037,15 +2037,16 @@ function apply(){
   ICON_Z=Math.max(0.95,Math.min(1.9,0.8+S*0.017));
   T.forEach(t=>{const p=byName[t.park];if(!t._sized){t._sized=1;t.el.setAttribute('x',-12);t.el.setAttribute('y',-26);t.el.setAttribute('width',24);t.el.setAttribute('height',28)}
     {t.el.setAttribute('transform',`translate(${sx(t.wx).toFixed(1)},${sy(t.wy).toFixed(1)}) scale(${kOf(p).toFixed(3)})`)}
-    t.el.style.display=teamShown(t.park)?'':'none';if(!teamShown(t.park))t.lab.style.display='none';
+    const shown=teamShown(t.park);t.el.style.display=shown?'':'none';if(!shown)t.lab.style.display='none';
     t.el.classList.toggle('dim',filtering()&&!tOn(t))});
-  if(focusEl){const kk=kOf(byName[focusEl.park]);ring.style.display='';ring.setAttribute('cx',sx(focusEl.wx));ring.setAttribute('cy',sy(focusEl.wy)-14*kk);ring.setAttribute('r',11.5*kk+3)}else ring.style.display='none';
+  if(focusEl&&teamShown(focusEl.park)){const kk=kOf(byName[focusEl.park]);ring.style.display='';ring.setAttribute('cx',sx(focusEl.wx));ring.setAttribute('cy',sy(focusEl.wy)-14*kk);ring.setAttribute('r',11.5*kk+3)}else ring.style.display='none';
   CAP.forEach(c=>{c.x=sx(c.wx);c.y=sy(c.wy);c.dot.setAttribute('cx',c.x);c.dot.setAttribute('cy',c.y);c.dot.setAttribute('r',S>20?4:3)});
   plLoad();
   bubG.textContent='';bubG._cl=[];
   drawRoute();
   layoutLabels(iconR,w,h);
   scaleBar();satPos();satUpdate();dropPos();mePos();
+  if(tip._t&&!teamShown(tip._t.park))hideTip();
   const tt=tip._t;if(tt&&!tip.hidden){const x=sx(tt.wx),y=sy(tt.wy)-20*kOf(byName[tt.park]);if(x<0||y<0||x>w||y>h)tip.style.visibility='hidden';else{tip.style.visibility='';placeTip(x,y)}}else tip.style.visibility=''}
 function drawBubbles(w,h){
   const cand=PARKS.filter(p=>!p.indiv&&teamShown(p.name)).sort((a,b)=>b.items.length-a.items.length);
@@ -3036,7 +3037,10 @@ document.getElementById('famOn').checked=famOn;
 const TCOL=['#1b6ec2','#e8590c','#2b8a3e','#c2255c','#7048e8','#0c8599','#a07800','#5c940d'];
 var TEAMS=null,SCOPE='all',SCOPES={},TEAM_VIS=null,TEAM_VIS_COUNT=0;
 function teamOf(n){return TEAMS?TEAMS.of[n]:undefined}
-function teamShown(n){if(!TEAMS||TEAM_VIS===null)return true;const k=teamOf(n);return TEAM_VIS.has(k==null?-1:k)}
+function teamShown(n){
+  // Route scope is independent of the multi-select filter in Wind Farms.
+  if(routeOn&&TEAMS&&Number.isInteger(SCOPE))return teamOf(n)===SCOPE;
+  if(routeOn||!TEAMS||TEAM_VIS===null)return true;const k=teamOf(n);return TEAM_VIS.has(k==null?-1:k)}
 function pcol(p){const k=teamOf(p.name);return k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(p.reg)}
 const scopeName=()=>TEAMS&&SCOPE!=='all'?' · '+TEAMS.names[SCOPE]:'';
 const escT=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
