@@ -650,7 +650,7 @@ details.inc summary em{font-style:normal;color:var(--muted);font-weight:500}
       <button class="tab" role="tab" id="tabT" aria-selected="false" aria-controls="teams">Split Into Teams</button>
       <button class="tab" role="tab" id="tabC" aria-selected="false" aria-controls="wc" data-i18n="tabChart"></button>
     </div>
-    <div class="list" id="list" role="tabpanel"></div>
+    <div class="list" id="list" role="tabpanel"><div class="tctl mapvis" id="mapVisibility" hidden></div></div>
     <div class="wc" id="wc" role="tabpanel" hidden></div>
     <div class="teams" id="teams" role="tabpanel" hidden></div>
     <div class="route" id="route" role="tabpanel" hidden>
@@ -2739,7 +2739,7 @@ function computeRoute(refit){const ps=PARKS.filter(p=>included.has(p.name));
   if(famOn){const g={};ps.forEach(p=>(g[p.fam]=g[p.fam]||[]).push(p));
     units=Object.entries(g).map(([f,v])=>v.length===1?v[0]:{name:f,parks:v,lat:v.reduce((s,p)=>s+p.lat,0)/v.length,lon:v.reduce((s,p)=>s+p.lon,0)/v.length})}
   let base;
-  if(MANUAL){const inc=new Set(ps.map(p=>p.name));MANUAL=MANUAL.filter(n=>inc.has(n));ps.forEach(p=>{if(!MANUAL.includes(p.name))MANUAL.push(p.name)});base=MANUAL.map(n=>byName[n])}
+  if(MANUAL){const inc=new Set(ps.map(p=>p.name));MANUAL=MANUAL.filter(n=>inc.has(n));ps.forEach(p=>{if(!MANUAL.includes(p.name))MANUAL.push(p.name)});const order=new Map(MANUAL.map((n,i)=>[n,i])),groups=new Map();ps.forEach(p=>{if(!groups.has(p.fam))groups.set(p.fam,[]);groups.get(p.fam).push(p)});base=[...groups.values()].sort((a,b)=>Math.min(...a.map(p=>order.get(p.name)))-Math.min(...b.map(p=>order.get(p.name)))).flatMap(g=>g.sort((a,b)=>order.get(a.name)-order.get(b.name)))}
   else base=expandUnits(routeOrder==='nesw'?orderDiagonal(units):routeOrder==='swne'?orderDiagonal(units,true):routeOrder==='nwse'?orderDiagonal(units,false,'nwse'):HEAD?orderHead(units):rMode==='opt'?orderOpt(units):orderCrit(units));
   ROUTE=(!MANUAL&&!HEAD&&routeOrder==='opt'&&revOn&&retOn)?base.slice().reverse():base;
   document.getElementById('routeOrder').value=routeOrder;
@@ -2924,6 +2924,12 @@ function teamShown(n){if(!TEAMS||TEAM_VIS===null)return true;const k=teamOf(n);r
 function pcol(p){const k=teamOf(p.name);return k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(p.reg)}
 const scopeName=()=>TEAMS&&SCOPE!=='all'?' · '+TEAMS.names[SCOPE]:'';
 const escT=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function renderMapVisibility(){const b=document.getElementById('mapVisibility');if(!TEAMS){b.hidden=true;b.innerHTML='';return}const all=TEAM_VIS===null,unassigned=PARKS.some(p=>teamOf(p.name)==null);b.hidden=false;
+  b.innerHTML=`<span>Show on map</span><div class="chips tvis" role="group" aria-label="Teams visible on the map"><button type="button" data-show-all aria-pressed="${all}">All lines</button>${TEAMS.names.map((n,i)=>`<button type="button" data-show-team="${i}" style="--tc:${TCOL[i%TCOL.length]}" aria-pressed="${all||TEAM_VIS.has(i)}"><i></i>${escT(n)}</button>`).join('')}${unassigned?`<button type="button" data-show-team="-1" aria-pressed="${all||TEAM_VIS.has(-1)}">Unassigned</button>`:''}</div>`;
+  b.querySelector('[data-show-all]')?.addEventListener('click',()=>setTeamVisibility(null));
+  b.querySelectorAll('[data-show-team]').forEach(x=>x.onclick=()=>{const id=+x.dataset.showTeam,allIds=TEAMS.names.map((_,j)=>j);if(PARKS.some(p=>teamOf(p.name)==null))allIds.push(-1);const v=TEAM_VIS===null?new Set(allIds):new Set(TEAM_VIS);if(v.has(id))v.delete(id);else v.add(id);setTeamVisibility(v.size===allIds.length?null:v)});
+}
+function setTeamVisibility(value){TEAM_VIS=value;TEAM_VIS_COUNT=TEAMS?TEAMS.names.length:0;apply();saveRoute();renderMapVisibility();if(TEAMS)renderTeams()}
 // turbine model of a wind farm family (the model most of its turbines have)
 function famModel(ps){const c={};ps.forEach(p=>p.items.forEach(t=>{const m=t.mdl&&t.mdl[0]&&t.mdl[0]!=='—'?String(t.mdl[0]).trim():'';if(m)c[m]=(c[m]||0)+1}));
   const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);return e.length?e[0][0]:'Unknown model'}
@@ -2946,10 +2952,10 @@ function locSplit(U,k){k=Math.min(k,U.length);if(k<2)return[U];
   return [...cen.keys()].filter(i=>U.some(u=>asg.get(u)===i)).sort((a,b)=>cen[b].y-cen[a].y).map(i=>U.filter(u=>asg.get(u)===i))}
 const autoName=n=>/^Team \d+$/.test(n)||modelGroups().some(g=>n===g.m||n.startsWith(g.m+' · ')||n.startsWith(g.m+' + '));
 // split by turbine model: each team has a list of models (TEAMS.md); a model chosen on several teams is shared between them by location
-function assignModels(){const G=modelGroups(),md=TEAMS.md,old=TEAMS.names;TEAMS.of={};const pos={};
+function assignModels(){const G=modelGroups(),md=TEAMS.md,old=TEAMS.names;TEAMS.of={};
   G.forEach(g=>{const ts=md.map((l,t)=>l.includes(g.m)?t:-1).filter(t=>t>=0);if(!ts.length)return;
-    locSplit(g.us,ts.length).forEach((us,j)=>{us.forEach(u=>u.ps.forEach(p=>TEAMS.of[p.name]=ts[j]));(pos[ts[j]]=pos[ts[j]]||{})[g.m]=ts.length>1?j+1:0})});
-  TEAMS.names=md.map((l,t)=>old[t]&&!autoName(old[t])?old[t]:(l.length?[...l].sort((a,b)=>G.findIndex(g=>g.m===a)-G.findIndex(g=>g.m===b)).map(m=>m+(pos[t]&&pos[t][m]?' · '+pos[t][m]:'')).join(' + '):'Team '+(t+1)))}
+    locSplit(g.us,ts.length).forEach((us,j)=>{us.forEach(u=>u.ps.forEach(p=>TEAMS.of[p.name]=ts[j]))})});
+  TEAMS.names=md.map((l,t)=>old[t]&&!autoName(old[t])?old[t]:'Team '+(t+1))}
 function splitTeams(k,by){by=by||(TEAMS&&TEAMS.by)||'loc';
   if(by==='mdl'){const G=modelGroups();if(G.length<2){by='loc'}else{
     k=Math.min(k,famUnits().length,8);if(k<2){TEAMS=null;return}
@@ -2966,7 +2972,7 @@ var TEAMBY='loc';
 function teamColors(){T.forEach(t=>{const k=teamOf(t.park);t.el.style.color=k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(t.reg)})}
 function teamsChanged(){SCOPES={};if(SCOPE!=='all'&&(!TEAMS||SCOPE>=TEAMS.names.length))SCOPE='all';
   if(!TEAMS){TEAM_VIS=null;TEAM_VIS_COUNT=0}else if(TEAM_VIS){for(let i=TEAM_VIS_COUNT;i<TEAMS.names.length;i++)TEAM_VIS.add(i);for(const i of [...TEAM_VIS])if(i>=TEAMS.names.length&&i!==-1)TEAM_VIS.delete(i);const ids=TEAMS.names.map((_,i)=>i);if(PARKS.some(p=>teamOf(p.name)==null))ids.push(-1);if(ids.every(i=>TEAM_VIS.has(i))&&TEAM_VIS.size===ids.length)TEAM_VIS=null;TEAM_VIS_COUNT=TEAMS.names.length}else TEAM_VIS_COUNT=TEAMS.names.length;
-  if(SCOPE!=='all')scopeDefault(SCOPE);teamColors();renderScope();syncIncScope();computeRoute(false);saveRoute()}
+  if(SCOPE!=='all')scopeDefault(SCOPE);teamColors();renderScope();renderMapVisibility();syncIncScope();computeRoute(false);saveRoute()}
 function scopeDefault(s){included.clear();PARKS.forEach(p=>{if(s==='all'||teamOf(p.name)===s)included.add(p.name)});MANUAL=null;routeOrder=SCOPES[s]?.ord||'opt'}
 function syncIncScope(){incList.querySelectorAll('.incrow').forEach(r=>r.querySelector('input').checked=included.has(r.dataset.n))}
 const scopeSnap=()=>({inc:[...included],m:MANUAL?[...MANUAL]:null,o:{lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label||null,city:ORIGIN.city??null},r:retOn,ord:routeOrder});
@@ -2998,8 +3004,7 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   let h=`<h2>Split Into Teams `+'<span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip">Split by location: each team gets wind farms close to each other and a similar number of turbines. Split by turbine model: choose which models each team takes on its card; a model chosen on several teams is shared between them by location. Wind farms with the same name stay in the same team. Rename a team by clicking its name, move a wind farm with its menu, and plan each team\'s route from its card or from the Most Efficient Route tab.</span></span></h2>'+
     `<div class="tctl"><span>Split by</span><div class="chips tby" role="group" aria-label="Split by"><button type="button" data-by="loc" aria-pressed="${by==='loc'}">Location</button><button type="button" data-by="mdl" aria-pressed="${by==='mdl'}" ${MG.length<2?'disabled title="All wind farms have the same turbine model"':''}>Turbine model</button></div></div>`+
     `<div class="tctl"><span>Number of teams</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer teams" ${k<=1?'disabled':''}>−</button><b aria-live="polite">${k}</b><button type="button" data-d="1" aria-label="More teams" ${k>=maxK?'disabled':''}>+</button></div></div>`;
-  if(TEAMS){const all=TEAM_VIS===null,unassigned=PARKS.some(p=>teamOf(p.name)==null);h+=`<div class="tctl"><span>Show on map</span><div class="chips tvis" role="group" aria-label="Teams visible on the map"><button type="button" data-show-all aria-pressed="${all}">All teams</button>${TEAMS.names.map((n,i)=>`<button type="button" data-show-team="${i}" style="--tc:${TCOL[i%TCOL.length]}" aria-pressed="${all||TEAM_VIS.has(i)}"><i></i>${escT(n)}</button>`).join('')}${unassigned?`<button type="button" data-show-team="-1" aria-pressed="${all||TEAM_VIS.has(-1)}">Unassigned</button>`:''}</div></div>`}
-  if(TEAMS)h+='<div class="rbtns" style="margin-top:0"><button type="button" class="csvbtn" id="tShare"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"2.5\"/><circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"19\" r=\"2.5\"/><path d=\"M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3\"/></svg>Share Teams</button><button type="button" class="csvbtn" id="tCsv"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14\"/></svg>Download Excel</button></div><p class="hint" style="margin:-6px 0 0">Drag a wind farm by its ≡ handle onto another team, or use its menu.</p>';
+    if(TEAMS)h+='<div class="rbtns" style="margin-top:0"><button type="button" class="csvbtn" id="tShare"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"2.5\"/><circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"19\" r=\"2.5\"/><path d=\"M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3\"/></svg>Share Teams</button><button type="button" class="csvbtn" id="tCsv"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14\"/></svg>Download Excel</button></div><p class="hint" style="margin:-6px 0 0">Drag a wind farm by its ≡ handle onto another team, or use its menu.</p>';
   if(!TEAMS)h+=`<p class="hint">${by==='mdl'?'Choose the number of teams to split the wind farms by turbine model.':'Choose 2 or more teams to split the wind farms by location.'}</p>`;
   else TEAMS.names.forEach((n,i)=>{const ps=orderTeamParks(i,PARKS.filter(p=>teamOf(p.name)===i)),tb=ps.reduce((s,p)=>s+p.items.length,0),ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');
     h+=`<section class="tcard" data-t="${i}" style="--tc:${TCOL[i%TCOL.length]}"><div class="thd"><input class="tname" data-t="${i}" value="${escT(n)}" maxlength="40" aria-label="Name of team ${i+1}"><span class="tstat">${ps.length} wind farm${ps.length===1?'':'s'} · ${tb} turbines</span></div>${TEAMS.md?`<div class="tmd"><span>Models</span><div class="chips">${MG.map(g=>`<button type="button" data-t="${i}" data-m="${escT(g.m)}" aria-pressed="${TEAMS.md[i].includes(g.m)}">${escT(g.m)}</button>`).join('')}</div></div>`:''}
@@ -3008,15 +3013,13 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   if(TEAMS&&TEAMS.md){const lost=MG.filter(g=>!TEAMS.md.some(l=>l.includes(g.m)));
     if(lost.length)h+=`<p class="hint tlost">Not in any team yet: ${lost.map(g=>`<b>${escT(g.m)}</b> (${g.us.reduce((s,u)=>s+u.ps.length,0)} wind farms, ${g.w} turbines)`).join(', ')}. Choose it on a team.</p>`}
   teamsEl.innerHTML=h;
-  teamsEl.querySelector('[data-show-all]')?.addEventListener('click',()=>{TEAM_VIS=null;TEAM_VIS_COUNT=TEAMS.names.length;apply();saveRoute();renderTeams()});
-  teamsEl.querySelectorAll('[data-show-team]').forEach(x=>x.onclick=()=>{const id=+x.dataset.showTeam,allIds=TEAMS.names.map((_,j)=>j);if(PARKS.some(p=>teamOf(p.name)==null))allIds.push(-1);const v=TEAM_VIS===null?new Set(allIds):new Set(TEAM_VIS);if(v.has(id))v.delete(id);else v.add(id);TEAM_VIS=v.size===allIds.length?null:v;TEAM_VIS_COUNT=TEAMS.names.length;apply();saveRoute();renderTeams()});
   teamsEl.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{let n=Math.max(1,Math.min(maxK,k+ +b.dataset.d));if(by==='mdl'&&!TEAMS&&n<2)n=Math.min(maxK,Math.max(2,MG.length));const old=TEAMS?TEAMS.names:[];splitTeams(n,by);
     if(TEAMS&&TEAMS.by==='loc')TEAMS.names=TEAMS.names.map((x,i)=>old[i]&&!autoName(old[i])?old[i]:x);teamsChanged();renderTeams();teamsEl.querySelector(`.stepper button[data-d="${b.dataset.d}"]`)?.focus()});
   teamsEl.querySelectorAll('.tby button').forEach(x=>x.onclick=()=>{const nb=x.dataset.by;if(nb===by)return;TEAMBY=nb;
     if(TEAMS||nb==='mdl'){splitTeams(nb==='mdl'?(TEAMS?k:Math.min(maxK,MG.length)):k,nb)}teamsChanged();renderTeams();teamsEl.querySelector(`.tby button[data-by="${nb}"]`)?.focus()});
   teamsEl.querySelectorAll('.tmd button').forEach(x=>x.onclick=()=>{const t=+x.dataset.t,m=x.dataset.m,l=TEAMS.md[t];
     if(l.includes(m))l.splice(l.indexOf(m),1);else l.push(m);assignModels();teamsChanged();renderTeams();teamsEl.querySelector(`.tmd button[data-t="${t}"][data-m="${CSS.escape(m)}"]`)?.focus()});
-  teamsEl.querySelectorAll('.tname').forEach(x=>x.onchange=()=>{TEAMS.names[+x.dataset.t]=x.value.trim()||'Team '+(+x.dataset.t+1);renderScope();saveRoute();renderTeams()});
+  teamsEl.querySelectorAll('.tname').forEach(x=>x.onchange=()=>{TEAMS.names[+x.dataset.t]=x.value.trim()||'Team '+(+x.dataset.t+1);renderScope();saveRoute();renderMapVisibility();renderTeams()});
   teamsEl.querySelectorAll('[data-order-team]').forEach(x=>x.onchange=()=>{const i=+x.dataset.orderTeam,ord=x.value;if(SCOPE===i){routeOrder=ord;MANUAL=null;computeRoute(false)}else{const v=SCOPES[i]||{inc:PARKS.filter(p=>teamOf(p.name)===i).map(p=>p.name),m:null,o:{lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label||null,city:ORIGIN.city??null},r:retOn};v.ord=ord;SCOPES[i]=v;saveRoute()}renderTeams()});
   teamsEl.querySelectorAll('select[data-f]').forEach(x=>x.onchange=()=>moveFarm(x.dataset.f,+x.value));
   // drag a wind farm onto another team (mouse or finger); arrow keys on the handle move it to the previous / next team
@@ -3051,6 +3054,7 @@ function applyRoute(st){if(!st||st.v!==1||st.n!==PARKS.length||!Array.isArray(st
   TEAMS=null;TEAM_VIS=null;TEAM_VIS_COUNT=0;SCOPES={};SCOPE='all';
   if(st.tm&&Array.isArray(st.tm.a)&&st.tm.a.length===PARKS.length){TEAMS={by:st.tm.b?'mdl':'loc',names:st.tm.n.slice(0,8),of:{}};if(st.tm.b&&Array.isArray(st.tm.md))TEAMS.md=st.tm.md.slice(0,8).map(l=>Array.isArray(l)?l.map(String):[]);TEAMBY=TEAMS.by;PARKS.forEach((p,i)=>{if(st.tm.a[i]>=0)TEAMS.of[p.name]=st.tm.a[i]});
     if(TEAMS.by==='mdl'&&TEAMS.md){const oldTeams=new Set();TEAMS.md.forEach((l,i)=>{if(l.includes('Other models'))oldTeams.add(i)});if(oldTeams.size){TEAMS.md.forEach(l=>{const i=l.indexOf('Other models');if(i>=0)l.splice(i,1)});modelGroups().forEach(g=>{const assigned=new Set(g.us.flatMap(u=>u.ps).map(p=>st.tm.a[PARKS.indexOf(p)]).filter(i=>oldTeams.has(i)));assigned.forEach(i=>TEAMS.md[i].push(g.m))});oldTeams.forEach(i=>TEAMS.names[i]='Team '+(i+1));assignModels()}}
+    TEAMS.names=TEAMS.names.map((n,i)=>TEAMS.by==='mdl'&&autoName(n)?'Team '+(i+1):n);
     TEAM_VIS=Array.isArray(st.tv)?new Set(st.tv.map(Number).filter(i=>i===-1||i>=0&&i<TEAMS.names.length)):null;TEAM_VIS_COUNT=TEAMS.names.length;
     SCOPE=Number.isInteger(st.sc)&&st.sc<TEAMS.names.length?st.sc:'all';
     for(const k in st.ss||{}){const v=st.ss[k];SCOPES[k==='all'?'all':+k]={inc:PARKS.filter((p,i)=>!(v.x||[]).includes(i)).map(p=>p.name),m:Array.isArray(v.m)&&v.m.length?v.m.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):null,o:{lat:v.o[0],lon:v.o[1],label:v.o[2]||null,city:v.o[3]??null},r:!!v.r,ord:['nesw','swne','nwse'].includes(v.d)?v.d:'opt'}}}
@@ -3121,7 +3125,7 @@ async function shareMenu(btn,title,text,url,head,openLine,mkFile){
       else askMail()},2000)};
   NAV.querySelector('a').focus({preventScroll:true})};
 incList.querySelectorAll('.incrow').forEach(r=>r.querySelector('input').checked=included.has(r.dataset.n));
-teamColors();renderScope();syncCrit();computeRoute(false);loadPRD();ROUTE_READY=true;saveRoute();
+teamColors();renderScope();renderMapVisibility();syncCrit();computeRoute(false);loadPRD();ROUTE_READY=true;saveRoute();
 if(fromLink)setTimeout(()=>{const tv=/[#&]v=t\b/.test(LINKHASH),xl=/[#&]x=1\b/.test(LINKHASH);setTab(tv?'t':'r');
   if(xl)setTimeout(()=>{tv?teamsCsv():routeCsv();toast('Excel file downloaded. The map shows the same '+(tv?'team split.':'route.'))},700);else toast(tv?'Team split opened from the shared link.':'Route opened from the shared link.')},300);
 // ---------- my location (app only): blue dot, farms sorted by distance and driving time ----------
