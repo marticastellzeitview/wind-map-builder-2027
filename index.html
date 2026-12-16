@@ -367,10 +367,10 @@ tr.row.focus td{font-weight:600;background:var(--sel-soft)}
 .veh .seg button{flex:1;text-align:center}
 .proposal{display:flex;flex-direction:column;gap:4px}
 .proposal h2{margin:0;font:700 17px var(--f-display);text-wrap:balance}
+.proposal p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
 .rorder{display:grid;grid-template-columns:1fr;gap:4px;margin-top:-8px}
 .rorder label{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .rorder select{font:500 14px var(--f-display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%}
-.proposal p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
 /* (i) buttons: the explanation shows on hover (mouse) or tap (phone) */
 .info{display:inline-flex;vertical-align:middle;position:relative}
 .ib{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:var(--muted);cursor:pointer;flex:none}
@@ -660,7 +660,7 @@ details.inc summary em{font-style:normal;color:var(--muted);font-weight:500}
       </div>
       <div class="scope" id="rScope" hidden></div>
       <div class="proposal"><h2><span data-i18n="propTitle"></span> <span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip"><span id="propText"></span> To change the order, drag a wind farm by its ≡ handle in Included Wind Farms.</span></span></h2></div>
-      <div class="rorder"><label for="routeOrder" data-i18n="routeOrder"></label><select id="routeOrder" data-i18n-aria="routeOrder"><option value="opt" data-i18n="routeEfficient"></option><option value="nesw" data-i18n="routeNESW"></option><option value="swne" data-i18n="routeSWNE"></option></select></div>
+      <div class="rorder"><label for="routeOrder" data-i18n="routeOrder"></label><select id="routeOrder" data-i18n-aria="routeOrder"><option value="opt" data-i18n="routeEfficient"></option><option value="nesw" data-i18n="routeNESW"></option><option value="swne" data-i18n="routeSWNE"></option><option value="nwse" data-i18n="routeNWSE"></option></select></div>
       <form class="start" id="sForm" autocomplete="off"><div class="lblrow"><label for="sIn" data-i18n="startLbl"></label><span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip"><span id="sHelp"></span></span></span></div>
         <div class="srow"><div class="sbox"><input id="sIn" type="text" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sSug" data-i18n-ph="startPh"><ul class="ssug" id="sSug" role="listbox" hidden></ul></div><button type="submit" class="obtn" data-i18n="apply"></button></div>
         <p class="hint" id="sMsg"></p>
@@ -908,12 +908,13 @@ const I18N={
  routeEfficient:['Most efficient','Más eficiente','Més eficient'],
  routeNESW:['Northeast to southwest','Noreste a suroeste','Nord-est a sud-oest'],
  routeSWNE:['Southwest to northeast','Suroeste a noreste','Sud-oest a nord-est'],
+ routeNWSE:['Northwest to southeast','Noroeste a sureste','Nord-oest a sud-est'],
  startPh:['City or coordinates','Ciudad o coordenadas','Ciutat o coordenades'],
  startHelp:['Type a city or paste coordinates (e.g. 41.65, -0.89) or a Google Maps link.','Escribe una ciudad o pega coordenadas (p. ej. 41.65, -0.89) o un enlace de Google Maps.',"Escriu una ciutat o enganxa coordenades (p. ex. 41.65, -0.89) o un enllaç de Google Maps."],
  startEst:['Road distances for the first and last leg are estimated from {c}, the nearest city.','Las distancias del primer y último tramo se estiman desde {c}, la ciudad más cercana.',"Les distàncies del primer i l'últim tram s'estimen des de {c}, la ciutat més propera."],
  startLoading:['Loading towns…','Cargando poblaciones…','Carregant poblacions…'],
  startEstOf:['Road distances for the first and last leg are estimated from {c}, the nearest city with road data.','Las distancias del primer y último tramo se estiman desde {c}, la ciudad más cercana con datos de carretera.',"Les distàncies del primer i l'últim tram s'estimen des de {c}, la ciutat més propera amb dades de carretera."],
- startBad:['Place not found. Pick one from the suggestions or paste coordinates in Spain or Portugal.','Ciudad no encontrada. Elige una de la lista o pega coordenadas de España o Portugal.',"No s'ha trobat la ciutat. Tria'n una de la llista o enganxa coordenades d'Espanya o Portugal."],
+ startBad:['Place not found. Choose a suggestion or paste latitude, longitude.','Ciudad no encontrada. Elige una sugerencia o pega latitud, longitud.','No s\'ha trobat el lloc. Tria un suggeriment o enganxa latitud, longitud.'],
  propTitle:['Proposed Route','Ruta propuesta','Ruta proposada'],
  propText:['Round trip from {o} through {n}, in the fastest order by road. Wind farms with the same name are visited one after another.','Ida y vuelta desde {o} por {n}, en el orden más rápido por carretera. Los parques con el mismo nombre se visitan seguidos.',"Anada i tornada des de {o} per {n}, en l'ordre més ràpid per carretera. Els parcs amb el mateix nom es visiten seguits."],
  propAll:['all {n} wind farms','los {n} parques','els {n} parcs'],propSome:['{n} of the {m} wind farms','{n} de los {m} parques','{n} dels {m} parcs'],
@@ -2011,6 +2012,7 @@ function apply(){
   ICON_Z=Math.max(0.95,Math.min(1.9,0.8+S*0.017));
   T.forEach(t=>{const p=byName[t.park];if(!t._sized){t._sized=1;t.el.setAttribute('x',-12);t.el.setAttribute('y',-26);t.el.setAttribute('width',24);t.el.setAttribute('height',28)}
     {t.el.setAttribute('transform',`translate(${sx(t.wx).toFixed(1)},${sy(t.wy).toFixed(1)}) scale(${kOf(p).toFixed(3)})`)}
+    t.el.style.display=teamShown(t.park)?'':'none';if(!teamShown(t.park))t.lab.style.display='none';
     t.el.classList.toggle('dim',filtering()&&!tOn(t))});
   if(focusEl){const kk=kOf(byName[focusEl.park]);ring.style.display='';ring.setAttribute('cx',sx(focusEl.wx));ring.setAttribute('cy',sy(focusEl.wy)-14*kk);ring.setAttribute('r',11.5*kk+3)}else ring.style.display='none';
   CAP.forEach(c=>{c.x=sx(c.wx);c.y=sy(c.wy);c.dot.setAttribute('cx',c.x);c.dot.setAttribute('cy',c.y);c.dot.setAttribute('r',S>20?4:3)});
@@ -2021,7 +2023,7 @@ function apply(){
   scaleBar();satPos();satUpdate();dropPos();mePos();
   const tt=tip._t;if(tt&&!tip.hidden){const x=sx(tt.wx),y=sy(tt.wy)-20*kOf(byName[tt.park]);if(x<0||y<0||x>w||y>h)tip.style.visibility='hidden';else{tip.style.visibility='';placeTip(x,y)}}else tip.style.visibility=''}
 function drawBubbles(w,h){
-  const cand=PARKS.filter(p=>!p.indiv).sort((a,b)=>b.items.length-a.items.length);
+  const cand=PARKS.filter(p=>!p.indiv&&teamShown(p.name)).sort((a,b)=>b.items.length-a.items.length);
   const cl=[];
   cand.forEach(p=>{const r=rad(p.items.length);const X0=sx(p.wx),Y0=sy(p.wy);
     let c=cl.find(c=>Math.hypot(c.x-X0,c.y-Y0)<c.r+r-4);
@@ -2132,10 +2134,10 @@ function layoutLabels(iconR,w,h){
   (stopG._st||[]).forEach(s=>{if(!s.lab)return;const tw=s.lab.textContent.length*6.6+4;const b=s.home?[s.x-15-tw,s.y-8,s.x-15,s.y+7]:[s.x+15,s.y-8,s.x+15+tw,s.y+7];if(hit(b))s.lab.style.display='none';else{s.lab.style.display='';boxes.push(b)}});
   (bubG._cl||[]).forEach(c=>{const tw=c.lab.textContent.length*6.4+4;const b=[c.x+c.r+5,c.y-8,c.x+c.r+5+tw,c.y+7];if(hit(b)||b[2]>w-4){c.lab.style.display='none'}else{c.lab.style.display='';boxes.push(b)}});
   {if(!CTLB){const cr=document.querySelector('.controls').getBoundingClientRect(),wr=wrap.getBoundingClientRect();CTLB=[cr.left-wr.left-4,cr.top-wr.top-4,cr.right-wr.left+4,cr.bottom-wr.top+4]}boxes.push(CTLB.slice());}
-  const ind=PARKS;
+  const ind=PARKS.filter(p=>teamShown(p.name));
   ind.forEach(p=>{const kk=kOf(p);p.items.forEach(t=>boxes.push([sx(t.wx)-10*kk,sy(t.wy)-25*kk,sx(t.wx)+10*kk,sy(t.wy)+1]))});
   // park labels above their northernmost turbine
-  const pri=ind.slice().sort((a,b)=>(b===openP)-(a===openP)||b.items.length-a.items.length);
+  const pri=ind.filter(p=>teamShown(p.name)).slice().sort((a,b)=>(b===openP)-(a===openP)||b.items.length-a.items.length);
   PARKS.forEach(p=>{p.label.style.display='none'});
   // farm names: above the farm first; if that spot is taken (e.g. by a neighbouring farm), below it, then beside it
   if(!routeOn)pri.forEach(p=>{const kk=kOf(p);let vis=p.items.filter(t=>{const x=sx(t.wx),y=sy(t.wy);return x>-10&&x<w+10&&y>-10&&y<h+30});if(!vis.length)return;
@@ -2162,7 +2164,7 @@ function layoutLabels(iconR,w,h){
   // pad labels when zoomed in
   T.forEach(t=>{t.lab.style.display='none'});
   // pad numbers: right of the turbine, else left, else just below it
-  if(S>=PAD_LABELS)T.forEach(t=>{if(!byName[t.park].indiv)return;const kk=kOf(byName[t.park]),X0=sx(t.wx),Y0=sy(t.wy);const tw=t.pad.length*7.4;
+  if(S>=PAD_LABELS)T.forEach(t=>{if(!teamShown(t.park)||!byName[t.park].indiv)return;const kk=kOf(byName[t.park]),X0=sx(t.wx),Y0=sy(t.wy);const tw=t.pad.length*7.4;
     const opts=[[X0+10*kk+3,Y0-3*kk,'start'],[X0-10*kk-3,Y0-3*kk,'end'],[X0,Y0+13,'middle']];
     for(const[x,y,anc]of opts){const x0=anc==='start'?x:anc==='end'?x-tw:x-tw/2;const b=[x0,y-11,x0+tw,y+3];
       if(b[2]<0||b[0]>w||b[3]<0||b[1]>h||hit(b))continue;boxes.push(b);t.lab.style.display='';t.lab.setAttribute('x',x);t.lab.setAttribute('y',y);t.lab.setAttribute('text-anchor',anc);t.lab.classList.toggle('dim',filtering()&&!tOn(t));break}});
@@ -2738,7 +2740,7 @@ function computeRoute(refit){const ps=PARKS.filter(p=>included.has(p.name));
     units=Object.entries(g).map(([f,v])=>v.length===1?v[0]:{name:f,parks:v,lat:v.reduce((s,p)=>s+p.lat,0)/v.length,lon:v.reduce((s,p)=>s+p.lon,0)/v.length})}
   let base;
   if(MANUAL){const inc=new Set(ps.map(p=>p.name));MANUAL=MANUAL.filter(n=>inc.has(n));ps.forEach(p=>{if(!MANUAL.includes(p.name))MANUAL.push(p.name)});base=MANUAL.map(n=>byName[n])}
-  else base=expandUnits(routeOrder==='nesw'?orderDiagonal(units):routeOrder==='swne'?orderDiagonal(units,true):HEAD?orderHead(units):rMode==='opt'?orderOpt(units):orderCrit(units));
+  else base=expandUnits(routeOrder==='nesw'?orderDiagonal(units):routeOrder==='swne'?orderDiagonal(units,true):routeOrder==='nwse'?orderDiagonal(units,false,'nwse'):HEAD?orderHead(units):rMode==='opt'?orderOpt(units):orderCrit(units));
   ROUTE=(!MANUAL&&!HEAD&&routeOrder==='opt'&&revOn&&retOn)?base.slice().reverse():base;
   document.getElementById('routeOrder').value=routeOrder;
   {const m=document.getElementById('rMan');m.classList.toggle('auto',!MANUAL);document.getElementById('rManTxt').textContent='Order set by hand.';document.getElementById('rManReset').hidden=!MANUAL;m.hidden=ROUTE.length<2}
@@ -2791,7 +2793,7 @@ function orderHead(us){if(!us.length)return[];const k=u=>HEAD==='N'?u.lat:HEAD==
     return out};
   const ahead=path(first,rest.filter(u=>k(u)>=Math.min(s0,k(first))));const behind=path(ahead.length?ahead[ahead.length-1]:first,rest.filter(u=>k(u)<Math.min(s0,k(first))));
   return[first,...ahead,...behind]}
-function orderDiagonal(us,reverse=false){return us.slice().sort((a,b)=>{const d=(b.lat+b.lon)-(a.lat+a.lon);return(reverse?-d:d)||b.lat-a.lat||b.lon-a.lon||a.name.localeCompare(b.name,'ca')})}
+function orderDiagonal(us,reverse=false,axis='nesw'){return us.slice().sort((a,b)=>{const v=u=>axis==='nwse'?u.lat-u.lon:u.lat+u.lon,d=v(b)-v(a);return(reverse?-d:d)||b.lat-a.lat||b.lon-a.lon||a.name.localeCompare(b.name,'ca')})}
 function setOrigin(o){if(o.label!=='My Location'){HEAD=null;const hb=document.getElementById('hdg');if(hb)hb.hidden=true}Object.assign(ORIGIN,{city:o.city??null,label:o.label||null,lat:o.lat,lon:o.lon,wx:px(o.lon),wy:py(o.lat)});
   if(!PROJ)try{localStorage.setItem('ge-map-start',JSON.stringify({city:ORIGIN.city,label:ORIGIN.label,lat:ORIGIN.lat,lon:ORIGIN.lon}))}catch(e){}
   paintStart();computeRoute(true);loadPRD()}
@@ -2804,7 +2806,7 @@ CITIES.forEach((c,i)=>addPlace(c[0],'',c[1],c[2],i));
 {let reg='';PT_PLACES.split('\n').forEach(l=>{if(!l)return;if(l[0]==='#'){reg=PT_DIST[l.slice(2)]||'Portugal';return}const k=l.lastIndexOf('|');const c=l.slice(k+1);
   addPlace(l.slice(0,k),reg+', Portugal',(parseInt(c.slice(0,3),36)+2700)/100,(parseInt(c.slice(3),36)-1900)/100,null)})}
 let esState='idle';
-function loadES(){if(PROJ||esState!=='idle')return;esState='loading';
+function loadES(){if(esState!=='idle')return;esState='loading';
   import('https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/municipalities.json/+esm').then(m=>{const topo=m.default;
     const [sx,sy]=topo.transform.scale,[tx,ty]=topo.transform.translate;
     const arcs=topo.arcs.map(a=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return [x*sx+tx,y*sy+ty]})});
@@ -2817,15 +2819,16 @@ function loadES(){if(PROJ||esState!=='idle')return;esState='loading';
     esState='ready';if(document.activeElement===sIn)suggest()}).catch(()=>{esState='failed';if(document.activeElement===sIn)suggest()})}
 const sSug=document.getElementById('sSug');let sugList=[],sugIdx=0;
 function rank(p,q){if(p.key===q||p.parts.includes(q))return 0;if(p.key.startsWith(q)||p.parts.some(x=>x.startsWith(q)))return 1;if((' '+p.key).includes(' '+q))return 2;if(p.key.includes(q))return 3;return 9}
-// project maps: places anywhere, from OpenStreetMap (Photon)
-let phT=0;function suggestWorld(v){if(!v||v.length<2||/^-?\d/.test(v)){sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
-  const q=norm(v),local=CITIES.map((c,i)=>[c,i]).filter(([c])=>{const n=norm(c[0]);return n===q||n.startsWith(q)}).slice(0,8).map(([c,i])=>({name:c[0],reg:i>=54?'Portugal':'Spain',lat:c[1],lon:c[2],ci:null,key:norm(c[0])}));
-  sugList=local;sugIdx=0;const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');let html=sugList.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="${i===0}">${esc(p.name)}<span>${esc(p.reg)}</span></li>`).join('');sSug.innerHTML=html;sSug.hidden=!html;sIn.setAttribute('aria-expanded',String(!!html));
-  clearTimeout(phT);phT=setTimeout(async()=>{try{const c=T.reduce((a,x)=>[a[0]+x.lat/T.length,a[1]+x.lon/T.length],[0,0]);
-    const j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=8&lang=en&lat=${c[0].toFixed(3)}&lon=${c[1].toFixed(3)}`).then(r=>r.json());if(sIn.value.trim()!==v)return;
-    const remote=(j.features||[]).map(f=>{const p=f.properties,name=p.name||p.street||v;return{name,reg:[p.city&&p.city!==name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],ci:null,key:norm(name)}});
-    sugList=[...local,...remote.filter(p=>!local.some(x=>x.key===p.key||hav0(x,p)<3))].slice(0,8);sugIdx=0;html=sugList.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="${i===0}">${esc(p.name)}<span>${esc(p.reg)}</span></li>`).join('');
-    sSug.innerHTML=html;sSug.hidden=!html;sIn.setAttribute('aria-expanded',String(!!html))}catch(e){}},250)}
+// Global place search uses Photon autocomplete, with local city and municipality matches first.
+let phT=0,phPending=null,phSeq=0,worldQuery='';
+function paintWorldSug(){const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const html=sugList.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sugIdx}">${esc(p.name)}<span>${esc(p.reg)}</span></li>`).join('');sSug.innerHTML=html;sSug.hidden=!html;sIn.setAttribute('aria-expanded',String(!!html))}
+function localWorld(q){const hits=[];for(const p of PLACES){const r=rank(p,q);if(r<9)hits.push([r,p.ci!=null?0:1,p.name.length,p])}hits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);const out=[];for(const h of hits){const p=h[3];if(out.some(x=>x.key===p.key&&hav0(x,p)<3))continue;out.push({...p,reg:p.ci!=null?(p.ci>=54?'Portugal':'Spain'):p.reg});if(out.length>=8)break}return out}
+function photonPlaces(v){const c=T.reduce((a,x)=>[a[0]+x.lat/T.length,a[1]+x.lon/T.length],[0,0]);return fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=8&lang=en&lat=${c[0].toFixed(3)}&lon=${c[1].toFixed(3)}`).then(r=>{if(!r.ok)throw Error('Place search unavailable');return r.json()}).then(j=>(j.features||[]).map(f=>{const p=f.properties,name=p.name||p.street||v;return{name,reg:[p.city&&p.city!==name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],ci:null,key:norm(name)}}))}
+function mergeWorld(local,remote){return[...local,...remote.filter(p=>!local.some(x=>x.key===p.key||hav0(x,p)<3))].slice(0,8)}
+function suggestWorld(v){worldQuery=v;const q=norm(v);if(!v||v.length<2||/^-?\d/.test(v)){clearTimeout(phT);phSeq++;phPending=null;sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
+  const local=localWorld(q);sugList=local;sugIdx=0;paintWorldSug();clearTimeout(phT);const seq=++phSeq;
+  phT=setTimeout(()=>{const req={q:v,p:photonPlaces(v)};phPending=req;req.p.then(remote=>{if(seq!==phSeq||sIn.value.trim()!==v)return;sugList=mergeWorld(local,remote);paintWorldSug()}).catch(()=>{}).finally(()=>{if(phPending===req)phPending=null})},250)}
+async function resolveWorld(v){clearTimeout(phT);const local=localWorld(norm(v));let req=phPending?.q===v?phPending:{q:v,p:photonPlaces(v)};phPending=req;let remote=[];try{remote=await req.p}catch(e){}if(sIn.value.trim()!==v)return[];sugList=mergeWorld(local,remote);sugIdx=0;paintWorldSug();if(phPending===req)phPending=null;return sugList}
 function suggest(){const v=sIn.value.trim();if(PROJ){suggestWorld(v);return}const q0=norm(v);const q=ALIAS[q0]||q0;
   if(!q||/^-?\d/.test(v)){sSug.hidden=true;sIn.setAttribute('aria-expanded','false');sugList=[];return}
   const hits=[];for(const p of PLACES){const r=rank(p,q);if(r<9)hits.push([r,p.ci!=null?0:1,p.name.length,p])}
@@ -2848,9 +2851,10 @@ sSug.addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-i]');
 sIn.addEventListener('blur',()=>setTimeout(()=>{sSug.hidden=true},150));
 function paintStart(){sIn.value=oName();sMsg.classList.remove('err');sMsg.textContent='';
   document.getElementById('sHelp').textContent=PROJ?'Type a place, paste coordinates (e.g. 41.65, -0.89) or use your location.':ORIGIN.city!=null?t('startHelp'):t('startEstOf',{c:CITIES[nearestCity(ORIGIN)][0]})}
-document.getElementById('sForm').addEventListener('submit',e=>{e.preventDefault();const v=sIn.value.trim();if(!v)return;
+document.getElementById('sForm').addEventListener('submit',async e=>{e.preventDefault();const v=sIn.value.trim();if(!v)return;
   const m=v.match(/(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
   if(m){const lat=+m[1],lon=+m[2];if(PROJ?Math.abs(lat)<=90&&Math.abs(lon)<=180:lat>35&&lat<44.5&&lon>-10&&lon<4.5){sSug.hidden=true;sIn.blur();setOrigin({lat,lon});return}}
+  if(PROJ){sMsg.classList.remove('err');sMsg.textContent='Searching for place…';const options=worldQuery===v&&sugList.length?sugList:await resolveWorld(v);if(sIn.value.trim()!==v)return;if(options.length){pick(options[sugIdx]||options[0]);return}sMsg.textContent=t('startBad');sMsg.classList.add('err');return}
   if(!sugList.length)suggest();
   if(sugList.length){pick(sugList[sugIdx]||sugList[0]);return}
   sMsg.textContent=esState==='loading'?t('startLoading'):t('startBad');sMsg.classList.toggle('err',esState!=='loading')});
@@ -2904,8 +2908,8 @@ document.getElementById('rManReset').onclick=()=>{MANUAL=null;computeRoute(true)
    try{localStorage.setItem('ge-map-cost',JSON.stringify(COST))}catch(e){}computeRoute(false)};ci.oninput=upd;cp.oninput=upd}
 function fitRoute(){go(fit([BCN,...ROUTE.flatMap(p=>p.items)],70))}
 const routeG=document.getElementById('routeG'),stopG=document.getElementById('stopG');
-function drawRoute(){routeG.textContent='';stopG.textContent='';stopG._st=[];if(!routeOn||!ROUTE.length)return;
-  const seq=retOn?[BCN,...ROUTE,BCN]:[BCN,...ROUTE];const onm=oName().toUpperCase();el('path',{class:'rline',d:'M'+seq.map(p=>sx(p.wx).toFixed(1)+' '+sy(p.wy).toFixed(1)).join('L')},routeG);
+function drawRoute(){routeG.textContent='';stopG.textContent='';stopG._st=[];const visible=ROUTE.filter(p=>teamShown(p.name));if(!routeOn||!visible.length)return;
+  const seq=retOn?[BCN,...visible,BCN]:[BCN,...visible];const onm=oName().toUpperCase();el('path',{class:'rline',d:'M'+seq.map(p=>sx(p.wx).toFixed(1)+' '+sy(p.wy).toFixed(1)).join('L')},routeG);
   (retOn?seq.slice(0,-1):seq).forEach((p,i)=>{const home=p===BCN;const x=sx(p.wx),y=sy(p.wy);const g=el('g',{class:'stop'+(home?' home':'')},stopG);
     el('circle',{cx:x,cy:y,r:11,style:`fill:${home?'var(--ink)':pcol(p)}`},g);const t=el('text',{class:'sn',x,y},g);t.textContent=home?'S':i;
     const lab=el('text',home?{class:'sl',x:x-15,y:y+4,'text-anchor':'end'}:{class:'sl',x:x+15,y:y+4},g);lab.textContent=home?onm:p.name;
@@ -2914,8 +2918,9 @@ function drawRoute(){routeG.textContent='';stopG.textContent='';stopG._st=[];if(
 document.getElementById('famOn').checked=famOn;
 // ---------- split into teams: wind farms grouped by location, similar number of turbines per team ----------
 const TCOL=['#1b6ec2','#e8590c','#2b8a3e','#c2255c','#7048e8','#0c8599','#a07800','#5c940d'];
-var TEAMS=null,SCOPE='all',SCOPES={};
+var TEAMS=null,SCOPE='all',SCOPES={},TEAM_VIS=null,TEAM_VIS_COUNT=0;
 function teamOf(n){return TEAMS?TEAMS.of[n]:undefined}
+function teamShown(n){if(!TEAMS||TEAM_VIS===null)return true;const k=teamOf(n);return TEAM_VIS.has(k==null?-1:k)}
 function pcol(p){const k=teamOf(p.name);return k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(p.reg)}
 const scopeName=()=>TEAMS&&SCOPE!=='all'?' · '+TEAMS.names[SCOPE]:'';
 const escT=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -2960,6 +2965,7 @@ function splitTeams(k,by){by=by||(TEAMS&&TEAMS.by)||'loc';
 var TEAMBY='loc';
 function teamColors(){T.forEach(t=>{const k=teamOf(t.park);t.el.style.color=k!=null?TCOL[k%TCOL.length]:TEAMS?'#8a94a0':col(t.reg)})}
 function teamsChanged(){SCOPES={};if(SCOPE!=='all'&&(!TEAMS||SCOPE>=TEAMS.names.length))SCOPE='all';
+  if(!TEAMS){TEAM_VIS=null;TEAM_VIS_COUNT=0}else if(TEAM_VIS){for(let i=TEAM_VIS_COUNT;i<TEAMS.names.length;i++)TEAM_VIS.add(i);for(const i of [...TEAM_VIS])if(i>=TEAMS.names.length&&i!==-1)TEAM_VIS.delete(i);const ids=TEAMS.names.map((_,i)=>i);if(PARKS.some(p=>teamOf(p.name)==null))ids.push(-1);if(ids.every(i=>TEAM_VIS.has(i))&&TEAM_VIS.size===ids.length)TEAM_VIS=null;TEAM_VIS_COUNT=TEAMS.names.length}else TEAM_VIS_COUNT=TEAMS.names.length;
   if(SCOPE!=='all')scopeDefault(SCOPE);teamColors();renderScope();syncIncScope();computeRoute(false);saveRoute()}
 function scopeDefault(s){included.clear();PARKS.forEach(p=>{if(s==='all'||teamOf(p.name)===s)included.add(p.name)});MANUAL=null;routeOrder=SCOPES[s]?.ord||'opt'}
 function syncIncScope(){incList.querySelectorAll('.incrow').forEach(r=>r.querySelector('input').checked=included.has(r.dataset.n))}
@@ -2972,13 +2978,18 @@ function renderScope(){const b=document.getElementById('rScope');if(!TEAMS){b.hi
     .map(([k,n,c])=>`<button type="button" data-s="${k}" aria-pressed="${String(k)===String(SCOPE)}" style="--tc:${c}">${c?'<i></i>':''}${escT(n)}</button>`).join('')+'</div>';
   b.querySelectorAll('button').forEach(x=>x.onclick=()=>setScope(x.dataset.s==='all'?'all':+x.dataset.s))}
 function moveFarm(name,t){const fam=byName[name].fam;PARKS.filter(p=>p.fam===fam).forEach(p=>TEAMS.of[p.name]=t);teamsChanged();renderTeams()}
+function orderTeamParks(i,ps){const ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');if(ord==='nesw')return orderDiagonal(ps);if(ord==='swne')return orderDiagonal(ps,true);if(ord==='nwse')return orderDiagonal(ps,false,'nwse');
+  if(SCOPE===i&&ROUTE.length){const set=new Set(ps.map(p=>p.name)),seen=ROUTE.filter(p=>set.has(p.name));if(seen.length===ps.length)return seen}
+  const saved={lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label,city:ORIGIN.city,wx:ORIGIN.wx,wy:ORIGIN.wy},savedRet=retOn,sc=SCOPES[i];if(sc){Object.assign(ORIGIN,sc.o,{wx:px(sc.o.lon),wy:py(sc.o.lat)});retOn=sc.r}
+  let units=ps;if(famOn){const g={};ps.forEach(p=>(g[p.fam]=g[p.fam]||[]).push(p));units=Object.entries(g).map(([f,v])=>v.length===1?v[0]:{name:f,parks:v,lat:v.reduce((s,p)=>s+p.lat,0)/v.length,lon:v.reduce((s,p)=>s+p.lon,0)/v.length})}
+  const result=expandUnits(orderOpt(units));Object.assign(ORIGIN,saved);retOn=savedRet;return result}
 // the team split as a CSV for Excel / Google Sheets: one row per wind farm, grouped by team
 function teamsCsv(asFile){if(!TEAMS)return;const title=document.querySelector('.eyebrow')?.textContent.trim()||'Map';
   const tot=PARKS.reduce((s,p)=>s+p.items.length,0);
   const rows=[[{v:title+' — Team Split',s:'title'}],[{v:`Exported ${nowTxt()} · ${TEAMS.names.length} teams${TEAMS.by==='mdl'?' by turbine model':''} · ${PARKS.length} wind farms · ${tot} turbines`,s:'sub'}],[],
     ['Wind farm','Region','Turbine model','Turbines','Pads','Latitude','Longitude','Map'].map((h,k)=>({v:h,s:[3,5,6].includes(k)?'headR':'head'}))];
   const merges=['A1:H1','A2:H2'],heights={0:30,3:22};
-  TEAMS.names.forEach((n,t)=>{const ps=PARKS.filter(p=>teamOf(p.name)===t),tb=ps.reduce((s,p)=>s+p.items.length,0),st=XL.teamStyle(TCOL[t%TCOL.length]);
+  TEAMS.names.forEach((n,t)=>{const ps=orderTeamParks(t,PARKS.filter(p=>teamOf(p.name)===t)),tb=ps.reduce((s,p)=>s+p.items.length,0),st=XL.teamStyle(TCOL[t%TCOL.length]);
     rows.push([{v:`${n}  ·  ${ps.length} wind farm${ps.length===1?'':'s'}  ·  ${tb} turbines`,s:st},...Array(7).fill({v:'',s:st})]);merges.push(`A${rows.length}:H${rows.length}`);heights[rows.length-1]=24;
     ps.forEach((p,i)=>{const z=i%2,r=p.rep||p;rows.push([{v:p.name,s:'b'+z},{v:REGIONS[p.reg]||'',s:'txt'+z},{v:famModel([p]).replace('Unknown model','—'),s:'txt'+z},{v:p.items.length,s:'int'+z},{v:p.items.map(x=>x.pad).join(', '),s:'note'+z},{v:+r.lat,s:'coord'+z},{v:+r.lon,s:'coord'+z},{...XL.link(gmap(r.lat,r.lon)),s:'link'+z}])});
     rows.push([{v:'Total '+n,s:'tl'},{v:ps.length+' wind farms',s:'ttxt'},{v:'',s:'ttxt'},{v:tb,s:'tint'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'}]);rows.push([])});
@@ -2987,15 +2998,18 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   let h=`<h2>Split Into Teams `+'<span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip">Split by location: each team gets wind farms close to each other and a similar number of turbines. Split by turbine model: choose which models each team takes on its card; a model chosen on several teams is shared between them by location. Wind farms with the same name stay in the same team. Rename a team by clicking its name, move a wind farm with its menu, and plan each team\'s route from its card or from the Most Efficient Route tab.</span></span></h2>'+
     `<div class="tctl"><span>Split by</span><div class="chips tby" role="group" aria-label="Split by"><button type="button" data-by="loc" aria-pressed="${by==='loc'}">Location</button><button type="button" data-by="mdl" aria-pressed="${by==='mdl'}" ${MG.length<2?'disabled title="All wind farms have the same turbine model"':''}>Turbine model</button></div></div>`+
     `<div class="tctl"><span>Number of teams</span><div class="stepper"><button type="button" data-d="-1" aria-label="Fewer teams" ${k<=1?'disabled':''}>−</button><b aria-live="polite">${k}</b><button type="button" data-d="1" aria-label="More teams" ${k>=maxK?'disabled':''}>+</button></div></div>`;
+  if(TEAMS){const all=TEAM_VIS===null,unassigned=PARKS.some(p=>teamOf(p.name)==null);h+=`<div class="tctl"><span>Show on map</span><div class="chips tvis" role="group" aria-label="Teams visible on the map"><button type="button" data-show-all aria-pressed="${all}">All teams</button>${TEAMS.names.map((n,i)=>`<button type="button" data-show-team="${i}" style="--tc:${TCOL[i%TCOL.length]}" aria-pressed="${all||TEAM_VIS.has(i)}"><i></i>${escT(n)}</button>`).join('')}${unassigned?`<button type="button" data-show-team="-1" aria-pressed="${all||TEAM_VIS.has(-1)}">Unassigned</button>`:''}</div></div>`}
   if(TEAMS)h+='<div class="rbtns" style="margin-top:0"><button type="button" class="csvbtn" id="tShare"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"18\" cy=\"5\" r=\"2.5\"/><circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"19\" r=\"2.5\"/><path d=\"M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3\"/></svg>Share Teams</button><button type="button" class="csvbtn" id="tCsv"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14\"/></svg>Download Excel</button></div><p class="hint" style="margin:-6px 0 0">Drag a wind farm by its ≡ handle onto another team, or use its menu.</p>';
   if(!TEAMS)h+=`<p class="hint">${by==='mdl'?'Choose the number of teams to split the wind farms by turbine model.':'Choose 2 or more teams to split the wind farms by location.'}</p>`;
-  else TEAMS.names.forEach((n,i)=>{const ps=PARKS.filter(p=>teamOf(p.name)===i),tb=ps.reduce((s,p)=>s+p.items.length,0),ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');
+  else TEAMS.names.forEach((n,i)=>{const ps=orderTeamParks(i,PARKS.filter(p=>teamOf(p.name)===i)),tb=ps.reduce((s,p)=>s+p.items.length,0),ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');
     h+=`<section class="tcard" data-t="${i}" style="--tc:${TCOL[i%TCOL.length]}"><div class="thd"><input class="tname" data-t="${i}" value="${escT(n)}" maxlength="40" aria-label="Name of team ${i+1}"><span class="tstat">${ps.length} wind farm${ps.length===1?'':'s'} · ${tb} turbines</span></div>${TEAMS.md?`<div class="tmd"><span>Models</span><div class="chips">${MG.map(g=>`<button type="button" data-t="${i}" data-m="${escT(g.m)}" aria-pressed="${TEAMS.md[i].includes(g.m)}">${escT(g.m)}</button>`).join('')}</div></div>`:''}
       <ul class="tfarms">${ps.map(p=>`<li data-f="${escT(p.name)}"><button type="button" class="grip" aria-label="Move ${escT(p.name)} to another team: drag onto a team, or use the up and down arrow keys">${GRIP}</button><span class="nm" title="${escT(p.name)}">${p.name}</span><span class="tbn">${p.items.length}</span><select data-f="${escT(p.name)}" aria-label="Team for ${escT(p.name)}">${TEAMS.names.map((m,j)=>`<option value="${j}" ${j===i?'selected':''}>${escT(m)}</option>`).join('')}</select></li>`).join('')}</ul>
-      <label class="trorder">Route order<select data-order-team="${i}"><option value="opt"${ord==='opt'?' selected':''}>Most efficient</option><option value="nesw"${ord==='nesw'?' selected':''}>Northeast → southwest</option><option value="swne"${ord==='swne'?' selected':''}>Southwest → northeast</option></select></label><button type="button" class="csvbtn" data-plan="${i}">Plan route for ${escT(n)}</button></section>`});
+      <label class="trorder">Route order<select data-order-team="${i}"><option value="opt"${ord==='opt'?' selected':''}>Most efficient</option><option value="nesw"${ord==='nesw'?' selected':''}>Northeast → southwest</option><option value="swne"${ord==='swne'?' selected':''}>Southwest → northeast</option><option value="nwse"${ord==='nwse'?' selected':''}>Northwest → southeast</option></select></label><button type="button" class="csvbtn" data-plan="${i}">Plan route for ${escT(n)}</button></section>`});
   if(TEAMS&&TEAMS.md){const lost=MG.filter(g=>!TEAMS.md.some(l=>l.includes(g.m)));
     if(lost.length)h+=`<p class="hint tlost">Not in any team yet: ${lost.map(g=>`<b>${escT(g.m)}</b> (${g.us.reduce((s,u)=>s+u.ps.length,0)} wind farms, ${g.w} turbines)`).join(', ')}. Choose it on a team.</p>`}
   teamsEl.innerHTML=h;
+  teamsEl.querySelector('[data-show-all]')?.addEventListener('click',()=>{TEAM_VIS=null;TEAM_VIS_COUNT=TEAMS.names.length;apply();saveRoute();renderTeams()});
+  teamsEl.querySelectorAll('[data-show-team]').forEach(x=>x.onclick=()=>{const id=+x.dataset.showTeam,allIds=TEAMS.names.map((_,j)=>j);if(PARKS.some(p=>teamOf(p.name)==null))allIds.push(-1);const v=TEAM_VIS===null?new Set(allIds):new Set(TEAM_VIS);if(v.has(id))v.delete(id);else v.add(id);TEAM_VIS=v.size===allIds.length?null:v;TEAM_VIS_COUNT=TEAMS.names.length;apply();saveRoute();renderTeams()});
   teamsEl.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{let n=Math.max(1,Math.min(maxK,k+ +b.dataset.d));if(by==='mdl'&&!TEAMS&&n<2)n=Math.min(maxK,Math.max(2,MG.length));const old=TEAMS?TEAMS.names:[];splitTeams(n,by);
     if(TEAMS&&TEAMS.by==='loc')TEAMS.names=TEAMS.names.map((x,i)=>old[i]&&!autoName(old[i])?old[i]:x);teamsChanged();renderTeams();teamsEl.querySelector(`.stepper button[data-d="${b.dataset.d}"]`)?.focus()});
   teamsEl.querySelectorAll('.tby button').forEach(x=>x.onclick=()=>{const nb=x.dataset.by;if(nb===by)return;TEAMBY=nb;
@@ -3003,7 +3017,7 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   teamsEl.querySelectorAll('.tmd button').forEach(x=>x.onclick=()=>{const t=+x.dataset.t,m=x.dataset.m,l=TEAMS.md[t];
     if(l.includes(m))l.splice(l.indexOf(m),1);else l.push(m);assignModels();teamsChanged();renderTeams();teamsEl.querySelector(`.tmd button[data-t="${t}"][data-m="${CSS.escape(m)}"]`)?.focus()});
   teamsEl.querySelectorAll('.tname').forEach(x=>x.onchange=()=>{TEAMS.names[+x.dataset.t]=x.value.trim()||'Team '+(+x.dataset.t+1);renderScope();saveRoute();renderTeams()});
-  teamsEl.querySelectorAll('[data-order-team]').forEach(x=>x.onchange=()=>{const i=+x.dataset.orderTeam,ord=x.value;if(SCOPE===i){routeOrder=ord;MANUAL=null;computeRoute(false)}else{const v=SCOPES[i]||{inc:PARKS.filter(p=>teamOf(p.name)===i).map(p=>p.name),m:null,o:{lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label||null,city:ORIGIN.city??null},r:retOn};v.ord=ord;SCOPES[i]=v;saveRoute()}});
+  teamsEl.querySelectorAll('[data-order-team]').forEach(x=>x.onchange=()=>{const i=+x.dataset.orderTeam,ord=x.value;if(SCOPE===i){routeOrder=ord;MANUAL=null;computeRoute(false)}else{const v=SCOPES[i]||{inc:PARKS.filter(p=>teamOf(p.name)===i).map(p=>p.name),m:null,o:{lat:ORIGIN.lat,lon:ORIGIN.lon,label:ORIGIN.label||null,city:ORIGIN.city??null},r:retOn};v.ord=ord;SCOPES[i]=v;saveRoute()}renderTeams()});
   teamsEl.querySelectorAll('select[data-f]').forEach(x=>x.onchange=()=>moveFarm(x.dataset.f,+x.value));
   // drag a wind farm onto another team (mouse or finger); arrow keys on the handle move it to the previous / next team
   teamsEl.querySelectorAll('.tfarms .grip').forEach(g=>{const li=g.closest('li'),name=li.dataset.f;
@@ -3027,18 +3041,19 @@ const PSTR=(location.hash.match(/[#&]p=([^&]+)/)||[])[1]||'';
 const RKEY=PROJ?'ge-route-p-'+[...PSTR].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36):'ge-route-v1';
 const routeState=()=>({v:1,n:PARKS.length,o:[+(+ORIGIN.lat).toFixed(5),+(+ORIGIN.lon).toFixed(5),ORIGIN.label||null,ORIGIN.city??null],
   x:PARKS.map((p,i)=>included.has(p.name)?-1:i).filter(i=>i>=0),m:MANUAL?MANUAL.map(n=>PARKS.findIndex(p=>p.name===n)).filter(i=>i>=0):0,r:retOn?1:0,d:routeOrder,
-  tm:TEAMS?{n:TEAMS.names,a:PARKS.map(p=>TEAMS.of[p.name]??-1),b:TEAMS.by==='mdl'?1:0,md:TEAMS.md||0}:0,sc:SCOPE,
+  tm:TEAMS?{n:TEAMS.names,a:PARKS.map(p=>TEAMS.of[p.name]??-1),b:TEAMS.by==='mdl'?1:0,md:TEAMS.md||0}:0,tv:TEAMS&&TEAM_VIS!==null?[...TEAM_VIS]:0,sc:SCOPE,
   ss:Object.fromEntries(Object.entries(SCOPES).filter(([k])=>k!==String(SCOPE)).map(([k,v])=>[k,{x:PARKS.map((p,i)=>v.inc.includes(p.name)?-1:i).filter(i=>i>=0),m:v.m?v.m.map(n=>PARKS.findIndex(p=>p.name===n)):0,o:[v.o.lat,v.o.lon,v.o.label,v.o.city],r:v.r?1:0,d:v.ord||'opt'}]))});
 function applyRoute(st){if(!st||st.v!==1||st.n!==PARKS.length||!Array.isArray(st.o))return false;
-  routeOrder=st.d==='nesw'||st.d==='swne'?st.d:'opt';
+  routeOrder=['nesw','swne','nwse'].includes(st.d)?st.d:'opt';
   Object.assign(ORIGIN,{lat:st.o[0],lon:st.o[1],label:st.o[2]||null,city:PROJ?null:(Number.isInteger(st.o[3])?st.o[3]:null),wx:px(st.o[1]),wy:py(st.o[0])});
   included.clear();PARKS.forEach((p,i)=>{if(!(st.x||[]).includes(i))included.add(p.name)});
   MANUAL=Array.isArray(st.m)&&st.m.length?st.m.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):null;retOn=!!st.r;HEAD=null;
-  TEAMS=null;SCOPES={};SCOPE='all';
+  TEAMS=null;TEAM_VIS=null;TEAM_VIS_COUNT=0;SCOPES={};SCOPE='all';
   if(st.tm&&Array.isArray(st.tm.a)&&st.tm.a.length===PARKS.length){TEAMS={by:st.tm.b?'mdl':'loc',names:st.tm.n.slice(0,8),of:{}};if(st.tm.b&&Array.isArray(st.tm.md))TEAMS.md=st.tm.md.slice(0,8).map(l=>Array.isArray(l)?l.map(String):[]);TEAMBY=TEAMS.by;PARKS.forEach((p,i)=>{if(st.tm.a[i]>=0)TEAMS.of[p.name]=st.tm.a[i]});
     if(TEAMS.by==='mdl'&&TEAMS.md){const oldTeams=new Set();TEAMS.md.forEach((l,i)=>{if(l.includes('Other models'))oldTeams.add(i)});if(oldTeams.size){TEAMS.md.forEach(l=>{const i=l.indexOf('Other models');if(i>=0)l.splice(i,1)});modelGroups().forEach(g=>{const assigned=new Set(g.us.flatMap(u=>u.ps).map(p=>st.tm.a[PARKS.indexOf(p)]).filter(i=>oldTeams.has(i)));assigned.forEach(i=>TEAMS.md[i].push(g.m))});oldTeams.forEach(i=>TEAMS.names[i]='Team '+(i+1));assignModels()}}
+    TEAM_VIS=Array.isArray(st.tv)?new Set(st.tv.map(Number).filter(i=>i===-1||i>=0&&i<TEAMS.names.length)):null;TEAM_VIS_COUNT=TEAMS.names.length;
     SCOPE=Number.isInteger(st.sc)&&st.sc<TEAMS.names.length?st.sc:'all';
-    for(const k in st.ss||{}){const v=st.ss[k];SCOPES[k==='all'?'all':+k]={inc:PARKS.filter((p,i)=>!(v.x||[]).includes(i)).map(p=>p.name),m:Array.isArray(v.m)&&v.m.length?v.m.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):null,o:{lat:v.o[0],lon:v.o[1],label:v.o[2]||null,city:v.o[3]??null},r:!!v.r,ord:v.d==='nesw'||v.d==='swne'?v.d:'opt'}}}
+    for(const k in st.ss||{}){const v=st.ss[k];SCOPES[k==='all'?'all':+k]={inc:PARKS.filter((p,i)=>!(v.x||[]).includes(i)).map(p=>p.name),m:Array.isArray(v.m)&&v.m.length?v.m.map(i=>PARKS[i]&&PARKS[i].name).filter(Boolean):null,o:{lat:v.o[0],lon:v.o[1],label:v.o[2]||null,city:v.o[3]??null},r:!!v.r,ord:['nesw','swne','nwse'].includes(v.d)?v.d:'opt'}}}
   return true}
 var ROUTE_READY=false;let saveT=0;
 function saveRoute(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(RKEY,JSON.stringify(routeState()))}catch(e){}},300)}
