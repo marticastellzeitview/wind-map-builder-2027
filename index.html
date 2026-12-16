@@ -379,7 +379,13 @@ tr.row.focus td{font-weight:600;background:var(--sel-soft)}
 .rorder{display:grid;grid-template-columns:1fr;gap:4px;margin-top:-8px}
 .rorder label{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .rorder select{font:500 14px var(--f-display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%}
-.circlecfg{display:grid;gap:8px;margin-top:-3px}.circlecfg>label{display:flex;align-items:center;gap:8px;font:600 13px var(--f-display);color:var(--ink)}.circleends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.circleends>div{display:grid;gap:4px}.circleends label{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.circleends select{font:500 14px var(--f-display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%}.circleends .hint{grid-column:1/-1;margin:0}@media(max-width:520px){.circleends{grid-template-columns:1fr}}
+.circlecfg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 12px;border:1px solid var(--brand);border-radius:8px;background:var(--sel-soft)}
+.circlecfg>label:first-child{min-height:44px;font-size:16px;cursor:pointer;color:var(--brand-text,var(--brand))}
+#circleRoute{width:19px;height:19px;accent-color:var(--brand)}
+#circleEnds{grid-template-columns:minmax(0,1fr);padding-bottom:12px}
+#circleEnds select{min-width:0;min-height:44px;font-size:16px}
+#circleEnds>div{min-width:0;grid-template-columns:minmax(0,1fr)}
+.circlecfg>label{display:flex;align-items:center;gap:8px;font:600 13px var(--f-display);color:var(--ink)}.circleends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.circleends>div{display:grid;gap:4px}.circleends label{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.circleends select{font:500 14px var(--f-display);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:7px;padding:8px 10px;width:100%}.circleends .hint{grid-column:1/-1;margin:0}@media(max-width:520px){.circleends{grid-template-columns:1fr}}
 /* (i) buttons: the explanation shows on hover (mouse) or tap (phone) */
 .info{display:inline-flex;vertical-align:middle;position:relative}
 .ib{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:var(--muted);cursor:pointer;flex:none}
@@ -667,10 +673,10 @@ details.inc summary em{font-style:normal;color:var(--muted);font-weight:500}
         <button id="mOpt" aria-pressed="false">Més curta</button>
         <button id="mCrit" aria-pressed="true">Per criteris</button>
       </div>
+      <div class="circlecfg"><label><input type="checkbox" id="circleRoute"><span data-i18n="circleRoute"></span></label><div class="circleends" id="circleEnds" hidden><div><label for="circleStart"><span data-i18n="circleStart"></span></label><select id="circleStart" aria-label="First wind farm"></select></div><div><label for="circleEnd"><span data-i18n="circleEnd"></span></label><select id="circleEnd" aria-label="Last wind farm before returning"></select></div><p class="hint" data-i18n="circleHelp"></p></div></div>
       <div class="scope" id="rScope" hidden></div>
       <div class="proposal"><h2><span data-i18n="propTitle"></span> <span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip"><span id="propText"></span> To change the order, drag a wind farm by its ≡ handle in Included Wind Farms.</span></span></h2></div>
       <div class="rorder"><label for="routeOrder" data-i18n="routeOrder"></label><select id="routeOrder" data-i18n-aria="routeOrder"><option value="opt" data-i18n="routeEfficient"></option><option value="nesw" data-i18n="routeNESW"></option><option value="swne" data-i18n="routeSWNE"></option><option value="nwse" data-i18n="routeNWSE"></option></select></div>
-      <div class="circlecfg"><label><input type="checkbox" id="circleRoute"><span data-i18n="circleRoute"></span></label><div class="circleends" id="circleEnds" hidden><div><label for="circleStart"><span data-i18n="circleStart"></span></label><select id="circleStart" aria-label="First wind farm"></select></div><div><label for="circleEnd"><span data-i18n="circleEnd"></span></label><select id="circleEnd" aria-label="Last wind farm before returning"></select></div><p class="hint" data-i18n="circleHelp"></p></div></div>
       <form class="start" id="sForm" autocomplete="off"><div class="lblrow"><label for="sIn" data-i18n="startLbl"></label><span class="info"><button type="button" class="ib" aria-label="More information" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.7" r=".95" fill="currentColor"/></svg></button><span class="ibox" role="tooltip"><span id="sHelp"></span></span></span></div>
         <div class="srow"><div class="sbox"><input id="sIn" type="text" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sSug" data-i18n-ph="startPh"><ul class="ssug" id="sSug" role="listbox" hidden></ul></div><button type="submit" class="obtn" data-i18n="apply"></button></div>
         <p class="hint" id="sMsg"></p>
@@ -2493,7 +2499,7 @@ const tabR=document.getElementById('tabR'),routeEl=document.getElementById('rout
 let routeOn=false;
 const tabT=document.getElementById('tabT'),teamsEl=document.getElementById('teams');
 function setTab(which){if(which==='t')renderTeams();[['l',tabL,list],['c',tabC,wc],['r',tabR,routeEl],['t',tabT,teamsEl]].forEach(([k,b,p])=>{b.setAttribute('aria-selected',String(k===which));p.hidden=k!==which});
-  const was=routeOn;routeOn=which==='r';if(routeOn){window.loadFuel&&loadFuel();if(openP)closeAll();computeRoute();if(!was)fitRoute()}else if(was)apply()}
+  const was=routeOn;routeOn=which==='r';if(routeOn){if(!was)routeEl.scrollTop=0;window.loadFuel&&loadFuel();if(openP)closeAll();computeRoute();if(!was)fitRoute()}else if(was)apply()}
 tabL.onclick=()=>setTab('l');tabC.onclick=()=>setTab('c');tabR.onclick=()=>setTab('r');tabT.onclick=()=>setTab('t');
 
 function refreshLists(){let shown=0;
@@ -2753,7 +2759,30 @@ function routeCsv(asFile){if(!ROUTE_X||!ROUTE_X.rows.length)return;
     {v:[r.est?'distance estimated':'',r.notes].filter(Boolean).join(', '),s:'note'+n},{v:r.cKm,s:'km'+n},{v:r.cMin/1440,s:'hm'+n},{v:r.lat,s:'coord'+n},{v:r.lon,s:'coord'+n},{...XL.link(gmap(r.lat,r.lon)),s:'link'+n}])});
   rows.push([{v:'Total',s:'tl'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:R.rows.reduce((s,r)=>s+(+r.tb||0),0),s:'tint'},{v:R.km,s:'tkm'},{v:R.min/1440,s:'thm'},{v:R.toll,s:'teur'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'},{v:'',s:'ttxt'}]);
   return XL.build([{name:'Route',rows,widths:[8,42,18,13,12,12,13,30,11,11,12,12,11],freeze:8,merges:['A1:M1','A2:M2','A6:M6'],heights:{0:30,4:30,7:22}}],fileBase()+(TEAMS&&SCOPE!=='all'?'-'+TEAMS.names[SCOPE].replace(/\s+/g,'-'):'')+'-route.xlsx',asFile===true)}
-function computeRoute(refit){window.GE_COMPUTE_ROUTE=computeRoute;const ps=PARKS.filter(p=>included.has(p.name));if(circleOn)syncCircleUI(ps);
+const routeOrderSelect=document.getElementById('routeOrder');
+function syncCircleChoices(ps){const startEl=document.querySelector('#circleStart'),endEl=document.querySelector('#circleEnd');ps=Array.isArray(ps)&&ps.length?ps:PARKS.filter(p=>included.has(p.name));if(!ps.length){circleStartName='';circleEndName='';startEl?.replaceChildren();endEl?.replaceChildren();return}if(!ps.some(p=>p.name===circleStartName))circleStartName=ps[0].name;const first=ps.find(p=>p.name===circleStartName)||ps[0];let ends=ps.filter(p=>p!==first&&(!famOn||p.fam!==first.fam));if(!ends.length)ends=ps.filter(p=>p.name!==first.name);if(!ends.length)ends=ps;if(!ends.some(p=>p.name===circleEndName))circleEndName=ends[ends.length-1].name;const fill=(el,list,value)=>{if(!el)return;if(el.options.length===list.length&&list.every((p,i)=>el.options[i].value===p.name)){el.value=value;return}el.replaceChildren();list.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;el.appendChild(o)});el.value=value};fill(startEl,ps,circleStartName);fill(endEl,ends,circleEndName)}
+function syncCircleUI(ps){const toggle=document.querySelector('#circleRoute'),endsEl=document.querySelector('#circleEnds');ps=Array.isArray(ps)&&ps.length?ps:PARKS.filter(p=>included.has(p.name));document.getElementById('sForm').hidden=circleOn;if(toggle){toggle.checked=!!circleOn;toggle.disabled=ps.length<2}if(endsEl)endsEl.hidden=!circleOn;if(circleOn){syncCircleChoices(ps);const p=ps.find(q=>q.name===circleStartName);if(p){Object.assign(ORIGIN,{city:null,label:p.name,lat:p.lat,lon:p.lon,wx:px(p.lon),wy:py(p.lat)});retOn=true}}else if(circleSavedOrigin){Object.assign(ORIGIN,circleSavedOrigin);retOn=circleSavedRet}}
+
+function setCircle(on){
+  if(on&&!circleOn){circleSavedOrigin={...ORIGIN};circleSavedRet=retOn}
+  if(!on&&circleOn&&circleSavedOrigin){
+    Object.assign(ORIGIN,{label:null},circleSavedOrigin);
+    retOn=circleSavedRet;circleSavedOrigin=null;paintStart()
+  }
+  circleOn=on
+}
+routeOrderSelect.onchange=()=>{routeOrder=routeOrderSelect.value;MANUAL=null;HEAD=null;computeRoute(true)};
+document.getElementById('circleRoute').onchange=e=>{setCircle(e.target.checked);computeRoute(true)};
+document.getElementById('circleStart').onchange=e=>{circleStartName=e.target.value;computeRoute(true)};
+document.getElementById('circleEnd').onchange=e=>{circleEndName=e.target.value;computeRoute(true)};
+function openCircularRoute(){
+  if(included.size<2)scopeDefault(SCOPE);setCircle(true);setTab('r');routeEl.scrollTop=0;
+  requestAnimationFrame(()=>document.querySelector('.circlecfg').scrollIntoView({block:'nearest'}))
+}
+function computeRoute(refit){
+  const ps=PARKS.filter(p=>included.has(p.name));
+  if(circleOn&&ps.length<2)setCircle(false);
+  syncCircleUI(ps);
   let units=ps;
   if(famOn){const g={};ps.forEach(p=>(g[p.fam]=g[p.fam]||[]).push(p));
     units=Object.entries(g).map(([f,v])=>v.length===1?v[0]:{name:f,parks:v,lat:v.reduce((s,p)=>s+p.lat,0)/v.length,lon:v.reduce((s,p)=>s+p.lon,0)/v.length})}
@@ -3040,7 +3069,7 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
   else TEAMS.names.forEach((n,i)=>{const ps=orderTeamParks(i,PARKS.filter(p=>teamOf(p.name)===i)),tb=ps.reduce((s,p)=>s+p.items.length,0),ord=SCOPES[i]?.ord||(SCOPE===i?routeOrder:'opt');
     h+=`<section class="tcard" data-t="${i}" style="--tc:${TCOL[i%TCOL.length]}"><div class="thd"><input class="tname" data-t="${i}" value="${escT(n)}" maxlength="40" aria-label="Name of team ${i+1}"><span class="tstat">${ps.length} wind farm${ps.length===1?'':'s'} · ${tb} turbines</span></div>${TEAMS.md?`<div class="tmd"><span>Models</span><div class="chips">${MG.map(g=>`<button type="button" data-t="${i}" data-m="${escT(g.m)}" aria-pressed="${TEAMS.md[i].includes(g.m)}">${escT(g.m)}</button>`).join('')}</div></div>`:''}
       <ul class="tfarms">${ps.map(p=>`<li data-f="${escT(p.name)}"><button type="button" class="grip" aria-label="Reorder ${escT(p.name)} within this team with the up and down arrow keys, or drag to reorder or move it to another team">${GRIP}</button><span class="nm" title="${escT(p.name)}">${p.name}</span><span class="tbn">${p.items.length}</span><select data-f="${escT(p.name)}" aria-label="Team for ${escT(p.name)}">${TEAMS.names.map((m,j)=>`<option value="${j}" ${j===i?'selected':''}>${escT(m)}</option>`).join('')}</select></li>`).join('')}</ul>
-      <label class="trorder">Route order<select data-order-team="${i}"><option value="opt"${ord==='opt'?' selected':''}>Most efficient</option><option value="nesw"${ord==='nesw'?' selected':''}>Northeast → southwest</option><option value="swne"${ord==='swne'?' selected':''}>Southwest → northeast</option><option value="nwse"${ord==='nwse'?' selected':''}>Northwest → southeast</option></select></label><button type="button" class="csvbtn" data-plan="${i}">Plan route for ${escT(n)}</button></section>`});
+      <label class="trorder">Route order<select data-order-team="${i}"><option value="opt"${ord==='opt'?' selected':''}>Most efficient</option><option value="nesw"${ord==='nesw'?' selected':''}>Northeast → southwest</option><option value="swne"${ord==='swne'?' selected':''}>Southwest → northeast</option><option value="nwse"${ord==='nwse'?' selected':''}>Northwest → southeast</option></select></label><button type="button" class="csvbtn" data-plan="${i}">Plan route for ${escT(n)}</button><button type="button" class="csvbtn" data-loop="${i}" ${ps.length<2?"disabled":""}>↻ ${t("circleRoute")}</button></section>`});
   if(TEAMS&&TEAMS.md){const lost=MG.filter(g=>!TEAMS.md.some(l=>l.includes(g.m)));
     if(lost.length)h+=`<p class="hint tlost">Not in any team yet: ${lost.map(g=>`<b>${escT(g.m)}</b> (${g.us.reduce((s,u)=>s+u.ps.length,0)} wind farms, ${g.w} turbines)`).join(', ')}. Choose it on a team.</p>`}
   teamsEl.innerHTML=h;
@@ -3073,6 +3102,7 @@ function renderTeams(){const k=TEAMS?TEAMS.names.length:1,maxK=Math.min(8,new Se
     const parts=TEAMS.names.map((n,i)=>{const ps=PARKS.filter(p=>teamOf(p.name)===i);return`${n}: ${ps.length} wind farms, ${ps.reduce((s,p)=>s+p.items.length,0)} turbines`});
     shareMenu(tsb,ttl,`Team split for ${ttl.replace(/ · teams$/,'')}\n\n${parts.join('\n')}`,shareUrl('t'),'Share Teams','Open the team split on the map:',()=>teamsCsv(true))};
   const tcb=document.getElementById('tCsv');if(tcb)tcb.onclick=()=>teamsCsv()
+  teamsEl.querySelectorAll('[data-loop]').forEach(x=>x.onclick=()=>{setScope(+x.dataset.loop);openCircularRoute()});
   teamsEl.querySelectorAll('[data-plan]').forEach(x=>x.onclick=()=>{setScope(+x.dataset.plan);setTab('r')})}
 // ---- route memory: each device keeps the last route set; a route can be shared as a link (#r=…) and opened anywhere ----
 const PSTR=(location.hash.match(/[#&]p=([^&]+)/)||[])[1]||'';
@@ -3161,6 +3191,9 @@ async function shareMenu(btn,title,text,url,head,openLine,mkFile){
   NAV.querySelector('a').focus({preventScroll:true})};
 incList.querySelectorAll('.incrow').forEach(r=>r.querySelector('input').checked=included.has(r.dataset.n));
 teamColors();renderScope();renderMapVisibility();syncCrit();computeRoute(false);loadPRD();ROUTE_READY=true;saveRoute();
+if(!st&&!fromLink&&new URLSearchParams(location.search).get('route')==='circular'){
+  requestAnimationFrame(openCircularRoute)
+}
 if(fromLink)setTimeout(()=>{const tv=/[#&]v=t\b/.test(LINKHASH),xl=/[#&]x=1\b/.test(LINKHASH);setTab(tv?'t':'r');
   if(xl)setTimeout(()=>{tv?teamsCsv():routeCsv();toast('Excel file downloaded. The map shows the same '+(tv?'team split.':'route.'))},700);else toast(tv?'Team split opened from the shared link.':'Route opened from the shared link.')},300);
 // ---------- my location (app only): blue dot, farms sorted by distance and driving time ----------
@@ -3246,12 +3279,8 @@ else requestAnimationFrame(()=>home(0));
 getState=()=>({S,X,Y,regF,query,qRaw:document.getElementById('q').value,tab:routeOn?'r':(wc.hidden?'l':'c'),open:openP?.name,focus:focusEl?.i});
 }
 // route options persist across language switches
-let rMode='opt',c1='ns',c2='eo',famOn=true,revOn=true,retOn=true,routeOrder='opt',circleOn=false,circleStartName='',circleEndName='',circleSavedOrigin=null,circleSavedRet=true,circleSavedUI=null;
-const routeOrderSelect=document.getElementById('routeOrder');
-function syncCircleChoices(ps){const startEl=document.querySelector('#circleStart'),endEl=document.querySelector('#circleEnd');ps=Array.isArray(ps)&&ps.length?ps:PARKS.filter(p=>included.has(p.name));if(!ps.length){circleStartName='';circleEndName='';startEl?.replaceChildren();endEl?.replaceChildren();return}if(!ps.some(p=>p.name===circleStartName))circleStartName=ps[0].name;const first=ps.find(p=>p.name===circleStartName)||ps[0];let ends=ps.filter(p=>!famOn||p.fam!==first.fam);if(!ends.length)ends=ps.filter(p=>p.name!==first.name);if(!ends.length)ends=ps;if(!ends.some(p=>p.name===circleEndName))circleEndName=ends[ends.length-1].name;const fill=(el,list,value)=>{if(!el)return;el.replaceChildren();list.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;el.appendChild(o)});el.value=value};fill(startEl,ps,circleStartName);fill(endEl,ends,circleEndName)}
-function syncCircleUI(ps){const toggle=document.querySelector('#circleRoute'),endsEl=document.querySelector('#circleEnds');ps=Array.isArray(ps)&&ps.length?ps:PARKS.filter(p=>included.has(p.name));if(toggle){toggle.checked=!!circleOn;toggle.disabled=ps.length<2}if(endsEl)endsEl.hidden=!circleOn;syncCircleChoices(ps);if(circleOn){const p=ps.find(q=>q.name===circleStartName);if(p){Object.assign(ORIGIN,{city:null,label:p.name,lat:p.lat,lon:p.lon,wx:px(p.lon),wy:py(p.lat)});retOn=true}}else if(circleSavedOrigin){Object.assign(ORIGIN,circleSavedOrigin);retOn=circleSavedRet}}
-function setCircle(on){if(on&&!circleOn){circleSavedOrigin={...ORIGIN};circleSavedRet=retOn;circleSavedUI={s:document.querySelector('#sForm')?.hidden,fs:[...document.querySelectorAll('fieldset.origin')].map(e=>e.hidden)}}circleOn=on;if(on){const form=document.querySelector('#sForm');if(form)form.hidden=true;document.querySelectorAll('fieldset.origin').forEach(e=>e.hidden=true);const ps=PARKS.filter(p=>included.has(p.name));syncCircleUI(ps);requestAnimationFrame(()=>syncCircleUI(PARKS.filter(p=>included.has(p.name))))}else{if(circleSavedOrigin)Object.assign(ORIGIN,circleSavedOrigin);retOn=circleSavedRet;const form=document.querySelector('#sForm');if(form)form.hidden=circleSavedUI?.s??false;document.querySelectorAll('fieldset.origin').forEach((e,i)=>e.hidden=circleSavedUI?.fs?.[i]??true);circleSavedOrigin=null;circleSavedUI=null}const toggle=document.querySelector('#circleRoute');if(toggle)toggle.checked=on}
-routeOrderSelect.value=routeOrder;routeOrderSelect.onchange=()=>{routeOrder=routeOrderSelect.value;MANUAL=null;HEAD=null;window.GE_COMPUTE_ROUTE(true)};document.querySelector('.app').addEventListener('change',e=>{if(e.target.id==='circleRoute'){setCircle(e.target.checked);MANUAL=null;HEAD=null;window.GE_COMPUTE_ROUTE(true)}else if(e.target.id==='circleStart'){circleStartName=e.target.value;syncCircleUI();MANUAL=null;HEAD=null;window.GE_COMPUTE_ROUTE(true)}else if(e.target.id==='circleEnd'){circleEndName=e.target.value;syncCircleUI();MANUAL=null;HEAD=null;window.GE_COMPUTE_ROUTE(true)}});
+let rMode='opt',c1='ns',c2='eo',famOn=true,revOn=true,retOn=true,routeOrder='opt',circleOn=false,circleStartName='',circleEndName='',circleSavedOrigin=null,circleSavedRet=true;
+
 const ORIGIN={city:19,lat:41.3874,lon:2.1686};
 const COST={cons:9.25,price:1.89,fdate:null};
 // diesel price: average of all Spanish petrol stations (Ministerio, updated daily); last known value kept on the phone
