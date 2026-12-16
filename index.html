@@ -320,6 +320,12 @@ tr.row.focus td{font-weight:600;background:var(--sel-soft)}
 .teams h2{margin:0;font:700 17px var(--f-display);display:flex;align-items:center;gap:4px}
 .tctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px}
 .tctl>span{font:600 13px var(--f-display)}
+.mapvis{align-items:stretch;flex-direction:column;gap:8px;padding:10px 12px}
+.mapvis>span{font:600 13px var(--f-display)}
+.mapvis .tvis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+.mapvis .tvis button{box-sizing:border-box;min-width:0;width:100%;min-height:40px;justify-content:flex-start;border-radius:8px;padding:7px 9px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+.mapvis .tvis button i{flex:none}
+.mapvis .tvis [data-show-all]{grid-column:1/-1;justify-content:center}
 .stepper{display:flex;align-items:center;gap:4px}
 .stepper button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);border-radius:8px;font:600 18px var(--f-display);cursor:pointer;color:var(--ink);background:var(--panel)}
 .stepper button:hover{border-color:var(--brand);color:var(--brand-text)}
