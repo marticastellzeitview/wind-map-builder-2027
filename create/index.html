@@ -318,7 +318,7 @@ function build(){const issues=[],tur=[],byKey=new Map();let noCoord=0,badCoord=0
   if(noFarm)issues.push(['warn',`${noFarm} row${noFarm>1?'s':''} without a wind farm name were left out.`]);
   if(noCoord)issues.push(['warn',`${noCoord} turbine${noCoord>1?'s':''} without coordinates ${noCoord>1?'were':'was'} left out.`]);
   if(badCoord)issues.push(['warn',`${badCoord} turbine${badCoord>1?'s':''} with impossible coordinates ${badCoord>1?'were':'was'} left out. Check that latitude and longitude aren't swapped.`]);
-  const dup=tur.filter(t=>t.dupe);if(dup.length)issues.push(['warn',`${dup.length} turbine${dup.length>1?'s appear':' appears'} more than once with the same serial or pad; only the first row is used.`,dup.slice(0,6).map(t=>`${t.farm} · ${t.pad||t.sn}`)]);
+  const dup=tur.filter(t=>t.dupe);if(dup.length)issues.push(['warn',`${dup.length} turbine${dup.length>1?'s appear':' appears'} more than once with the same serial and name, or the same wind farm and pad; only the first row is used.`,dup.slice(0,6).map(t=>`${t.farm} · ${t.pad||t.sn}`)]);
   
   if(longF)issues.unshift(['info',`One row per blade detected: rows were grouped into ${tur.length} turbines${MAP.serial!=null?' by turbine serial and name':' by farm and pad'}.`]);
   const nb=tur.filter(t=>t.bl.some(Boolean)).length;if(tur.length&&(MAP.bA!=null||longF)&&nb<tur.length)issues.push(['info',`${tur.length-nb} turbine${tur.length-nb>1?'s have':' has'} no blade numbers.`]);
