@@ -1007,6 +1007,10 @@ const ccNear=(lat,lon)=>{let b='',d=Infinity;for(const k in LANDP)for(const P of
 let PROJ_T=null;
 if(PROJ){const regs={},rk=n=>{for(const k in regs)if(regs[k]===n)return k;const k='g'+Object.keys(regs).length;regs[k]=n;return k};
   const S_=v=>v==null?'':String(v).trim();
+  // Normalize the extension separately from EL CAMPILLO on existing shared links.
+  if(['EBI - GE ES/PT - 2027 (1st Round)','EBI - GE ES/PT - 2027 (2nd Round)','IBI - GE ES/PT - 2027'].includes(S_(PROJ.n))){
+    PROJ.f=PROJ.f.map(name=>S_(name)==='El Campillo Amp.'?'EL CAMPILLO AMP.':name)
+  }
   const fc=PROJ.f.map((_,fi)=>{const rs=PROJ.t.filter(r=>r[0]===fi);const la=rs.reduce((a,r)=>a+ +r[3],0)/rs.length,lo=rs.reduce((a,r)=>a+ +r[4],0)/rs.length;return ccOf(la,lo)});
   const regName=v=>{if(/^[A-Za-z]{2}$/.test(v)){try{const n=new Intl.DisplayNames(['en'],{type:'region'}).of(v.toUpperCase());if(n&&n.toUpperCase()!==v.toUpperCase())return n}catch(e){}}if(/^[A-Za-z]{3}$/.test(v)&&CC_NAME[v.toUpperCase()])return CC_NAME[v.toUpperCase()];return v};
   const fg=PROJ.f.map((_,fi)=>rk(regName(S_(PROJ.g&&PROJ.g[fi]))||CC_NAME[fc[fi]||ccNear(PROJ.t.find(r=>r[0]===fi)[3],PROJ.t.find(r=>r[0]===fi)[4])]||'Other'));
