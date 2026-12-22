@@ -1024,6 +1024,7 @@ if(PROJ){const regs={},rk=n=>{for(const k in regs)if(regs[k]===n)return k;const 
   const a=document.querySelector('.foot a');if(a)a.hidden=true}
 const T=PROJ_T||RAW.trim().split('\n').map((l,i)=>{const[p,pad,sn,la,lo]=l.split('|');const park=p.trim().toUpperCase();return{i,park,reg:PARK_REG[park]||'ar',pad,sn,bl:BLADES[sn.trim()]||null,mdl:MODELS[sn.trim()]||null,lat:+la,lon:+lo,las:la.trim(),los:lo.trim()}});
 const COORD_FIXES={
+  'EL CASTRE|1024382126':[41.955070,-4.761587],'EL CASTRE|1':[41.955070,-4.761587],
   'SANTA CRUZ II|SC2-02':[41.831354,-0.070545],
   'LINTE|LI-01':[42.537804,-1.801748],'LINTE|LI-02':[42.532970,-1.791690],'LINTE|LI-03':[42.529412,-1.782853],'LINTE|LI-04':[42.529887,-1.778766],'LINTE|LI-08':[42.521605,-1.814668],'LINTE|LI-09':[42.520204,-1.817578],'LINTE|LI-10':[42.518060,-1.820110],
   '58219530':[42.022995,-8.438612],'58219531':[42.009792,-8.434891],'58219532':[41.981301,-8.397996],'58219533':[42.068309,-8.209646],'58219534':[42.057201,-8.218760],
